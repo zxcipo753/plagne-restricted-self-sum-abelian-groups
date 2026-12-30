@@ -4,10 +4,7 @@
 \usepackage[letterpaper,margin=1.12in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{microtype}
-\usepackage{xcolor}
-\definecolor{linkink}{RGB}{21,42,65}
-\usepackage[hypertexnames=false,colorlinks=true,linkcolor=linkink,
-  citecolor=linkink,urlcolor=linkink]{hyperref}
+\usepackage[hypertexnames=false,hidelinks]{hyperref}
 \hypersetup{pdftitle={Plagne's Restricted Self-Sum Conjecture for All Abelian Groups},
   pdfauthor={Qian Peng and Peiwei Wu}}
 \pagestyle{plain}
@@ -37,8 +34,9 @@
 \begin{abstract}
 Let $A$ be a finite nonempty subset of an abelian group $G$, and let
 $\mu_G(m)$ be the minimum of $|C+C|$ over all $m$-element subsets of $G$.
-We prove that the sums of two distinct elements of $A$ take at least
-$\mu_G(|A|)-2$ values, as conjectured by Plagne. The constant two is sharp.
+We give an independent proof of Plagne's conjecture that the sums of two
+distinct elements of $A$ take at least $\mu_G(|A|)-2$ values. The
+constant two is sharp.
 In finite groups of odd order we count the output levels of a weighted
 sum in a quotient by a subgroup of prime order. A reflection argument
 reduces the last estimate to a single coset. In even order the
@@ -97,6 +95,36 @@ The set $\{0,1,3\}$ in the same group has three restricted sums and
 six ordinary sums. In particular, replacing $\mu_G(m)$ by $|A+A|$
 would give a false statement.
 
+\subsection*{Earlier work on finite groups}
+
+Two works posted before the December~30, 2026 release of this paper
+(v1.0.0) together give a route to Theorem~\ref{thm:main} for all finite
+abelian groups. In arXiv:2612.06900v1, posted on December~4, 2026,
+Yu-jie Wang \cite[(1.2) and Section~6]{Wang} proves the following
+bound for nonempty subsets $X,Y$ of a finite abelian group of odd
+order. Writing $r(z)=|X\cap(z-Y)|$ for the number of ordered
+representations of $z$, one has
+\[
+ |\{x+y:x\in X,\ y\in Y,\ x\ne y\}|
+ \ge |X|+|Y|-2-\min_{z\in X+Y}r(z).
+\]
+
+On December~23, 2026, \texttt{wispiANt} gave an index-two reduction
+in the repository \texttt{wispiANt/lean-proofs}, commit
+\texttt{5f9c7bc} \cite{WispiPlagne}. The package proves the comparison
+unconditionally for groups with cyclic odd part. Its general Lean theorem
+\texttt{plagne\_of\_wang} assumes the odd-order inequality with $r(z)$
+in place of the minimum for every $z\in X+Y$. Wang's bound supplies
+this hypothesis since $r(z)\ge\min_{u\in X+Y}r(u)$.
+If either set is empty, there is no $z$ to check.
+
+As observed in \cite{WispiPlagne}, for $X=Y=A$ in odd order, any
+sum lost on restriction has only diagonal representations and hence
+exactly one, since doubling is injective. Wang's bound then gives
+$|S(A)|\ge 2m-3\ge\mu_G(m)-2$ by Proposition~\ref{prop:ordinary}.
+If no sum is lost, $|S(A)|=|A+A|\ge\mu_G(m)$. The index-two
+induction in \cite{WispiPlagne} completes the finite case.
+
 \subsection*{The cyclic prediction and its scope}
 
 A stronger conjecture for cyclic groups predicts the exact restricted
@@ -107,7 +135,16 @@ $3\le m\le n$ the predicted value is $\min\{\mu_{C_n}(m),2m-4\}$
 if $n,m$ are both even, or if $2m-2$ divides $n$ and $m-1$ is not
 a power of two. In all other cases it is $\min\{\mu_{C_n}(m),2m-3\}$.
 
-For $(n,m)=(444,19)$ consider the subgroup $H=37C_{444}$ and the set
+Ali Romman \cite{Romman} disproved this prediction on November~28,
+2026, by exhibiting a $19$-element set in $C_{444}$ with $34$
+restricted sums. His note left the exact minimum open. On
+December~17, 2026, \texttt{wispiANt} \cite{WispiCyclic} gave a
+cyclic formula yielding $\widehat{\mu}_{C_{444}}(19)=34$.
+
+To illustrate Theorem~\ref{thm:main}, we recall Romman's construction
+for $(n,m)=(444,19)$. It uses the subgroup $H=37C_{444}$ and
+Bajnok's seven-element set $C_1$ in $C_{12}$ \cite{BajnokCyclic},
+denoted here by $J$. Put
 \[
  A=H\cup\{1+37j:j\in J\},\qquad
  J=\{0,1,4,5,6,9,10\}\subset C_{12}.
@@ -124,8 +161,8 @@ divisors cost at least $37$. Since $19$ is odd and $36\nmid444$,
  34=|S(A)|<35=\min\{\mu_{C_{444}}(19),2\cdot19-3\},
  \qquad 34=\mu_{C_{444}}(19)-2.
 \]
-This disproves the exact prediction at these parameters. The theorem
-shows that the actual restricted minimum here is $34$.
+Thus Romman's set attains the lower bound in Theorem~\ref{thm:main},
+recovering the exact value in \cite{WispiCyclic}.
 
 Questions about the exact order of an additive basis ask how many
 summands suffice to cover a group or all sufficiently large integers.
@@ -133,21 +170,31 @@ Throughout this paper the number of summands is fixed at two, the
 summands must be distinct in $S(A)$, and the quantity to minimize is
 the number of values obtained.
 
-\subsection*{Plan of the proof}
+\subsection*{Our proof}
+
+We give an independent, completely self-contained proof using only
+Kneser's classical addition theorem and the structure theorem for
+finitely generated abelian groups. No step depends on an unrefereed
+2026 preprint.
 
 After the preliminaries in Section~\ref{sec:ordinary}, we proceed by
-strong induction on the group order. For odd orders we strengthen the
-assertion to an inequality for integer weights on a quotient
-(Section~\ref{sec:weighted}). At each level from the third onwards,
-Kneser's theorem controls the sum of the support with the set of indices
-reaching that level. If the estimates leave a deficit, reflection at a
-sum of minimum height determines which cosets can still contribute
-(Section~\ref{sec:reflection}). Section~\ref{sec:low} accounts for
-the two lowest levels. In even order we use the actual sum across an
-index-two decomposition (Section~\ref{sec:even}). At most two further
-cosets require a restricted estimate, and we bound their combined
-contribution. Finally we reduce a finitely generated group to a finite
-quotient chosen to preserve the relevant sums.
+strong induction on the group order. In odd order we choose a subgroup
+of prime order and weight each coset by the size of its intersection
+with $A$. We count the input and output levels to prove a bound for
+all such weight profiles (Section~\ref{sec:weighted}). At each level
+from the third onwards, Kneser's theorem controls the sum of the
+support with the set of indices reaching that level. If the estimates
+leave a deficit, reflection at a sum of minimum height determines
+which cosets can still contribute (Section~\ref{sec:reflection}).
+Section~\ref{sec:low} accounts for the two lowest levels.
+
+In even order, as in \cite{WispiPlagne}, we split at index two and
+use the period of the mixed sum. After counting the mixed sums, we
+use only restricted sums from the larger part. A joint estimate for
+two dense fibres completes the argument (Section~\ref{sec:even}).
+Finally we pass directly to all infinite abelian groups by choosing
+a finite quotient of the subgroup generated by $A$ that preserves
+the relevant sums.
 
 \section{Ordinary sums and prime-order estimates}\label{sec:ordinary}
 
@@ -667,15 +714,22 @@ in each nonfixed pair can belong to $X$. At most $(d_r+1)/2$
 positions of the coset are occupied. The two cosets together give
 $\alpha_r\ge d_r-1$, contrary to \eqref{eq:holes}. Thus $z>0$.
 
-\subsection{Comparing level three with the highest level}
+\subsection{Sums of centres at level three}
 
-From now on, unsubscripted parameters $D,d,\ell,c,\alpha,\beta,g$
-refer to $Y=X_3$. Keep the subscript $r$ for $X_r$.
-The $z$ centres all have weight two. Their occupied $D$-cosets
-have distinct doubles in $Q/D$, each outside $V_3$. A coset with
-$s$ centres gives at least $s-1$ elements of $F_3$ in its double,
-by adding one centre to the others. Since at most $g$ cosets
-contain centres, we obtain
+Apply Lemma~\ref{lem:level} with $Y=X_3$. Since $L\le1$ and
+$r\ge3$, we have $V_3\subsetneq U$, so $c\ge1$ and $g\ge1$.
+Now $Z=z$ and every centre $i$ has weight two. Its double $2i$
+lies in $U\setminus V_3$, so the whole coset $2i+D$ is disjoint
+from $V_3$ by periodicity. Distinct cosets containing centres have
+distinct doubles since $Q/D$ has odd order. Thus at most $g$ cosets
+contain centres.
+
+In each coset with $s\ge1$ centres, add one fixed centre to each
+of the other $s-1$.
+The resulting sums are distinct and have height at least $2+2-1=3$.
+They lie in the doubled coset, so altogether we obtain at least
+$z-g$ elements of $F_3$ outside $V_3$. As $V_3\subseteq F_3$,
+\eqref{eq:excess} gives
 \[
  \delta_3\ge |V_3|-2x_3+z-g\ge(c-1)d+2\beta+z-g .
 \]
@@ -685,39 +739,14 @@ give
  E\le t+1+z-\delta_3
    \le 1+g-(g-2)(d-\alpha)-2\beta\le3,
 \]
-where $d-\alpha\ge2$ by \eqref{eq:holes}. Thus $g=1$ and all the
-centres lie in a single $D$-coset $W$. Since $z\le d$ and
-$\delta_3\le z-2$, \eqref{eq:delta} forces $c=1$. In particular
-$r>3$, because $c_r\ge2$.
-
-The other $\ell$ occupied cosets meet $X_3$ and together have at
-most $\beta$ positions missing from $X$, since $X_3\subseteq X$.
-There are at most $d-\alpha+\beta$ positions of $X$ in $W$. Thus
-$z\le d-\alpha+\beta$, and
-\begin{equation}\label{eq:left}
- E_2-\delta_3\le z+2-2\beta\le d-\alpha+2 .
-\end{equation}
-We claim $\delta_r\ge d-\alpha$. If $V_r=V_3$ then $d_r=d$ and
-$\delta_r\ge d_r$ already. Otherwise take $k\in V_3\setminus V_r$
-and write $k=i+j$ with $i\in X$ and $j\in X_3$. In $i+D$, at most
-$\alpha$ positions are missing from $X$. In $j+D$, at most
-$\beta+x_3-x_r$ positions are missing from $X_r$. Reflection
-about $k$ pairs the two cosets, and no pair belongs to
-$X\times X_r$. Covering all $d$ pairs by missing positions yields
+where $d-\alpha\ge2$ by \eqref{eq:holes}. This contradicts
+\eqref{eq:failure}. Hence $g=1$. Since $c\ge1$ and $\beta\ge0$,
+the lower bound for $\delta_3$ and \eqref{eq:holes} now give
 \[
- \alpha+\beta+x_3-x_r\ge d,\qquad
- x-x_r=d-\alpha+\beta+x_3-x_r\ge 2(d-\alpha).
+                         z-1\le\delta_3\le z-2,
 \]
-As $c_r\ge2$, \eqref{eq:delta} gives
-\[
- \delta_r\ge(c_r-1)d_r+2\beta_r
- \ge \tfrac12(c_rd_r-\alpha_r+\beta_r)=\tfrac12(x-x_r).
-\]
-This proves the claim. Since $3$ and $r$ are distinct levels,
-\eqref{eq:account} and \eqref{eq:left} give $E\le2$, the final
-contradiction to \eqref{eq:failure}. This proves
-Proposition~\ref{prop:weights} and the finite induction step for odd
-$n$.
+a contradiction. This proves Proposition~\ref{prop:weights} and
+completes the finite induction step for odd $n$.
 
 \section{The induction step in even order}\label{sec:even}
 
@@ -877,8 +906,9 @@ all nonempty subsets of representatives of the abelian group types
 through order $14$, reconstructs sums in prime fibres for groups of
 orders $2$ through $12$, and tests the level estimates and the
 index-two argument on bounded families. It also checks the examples
-in the introduction. The proof is entirely combinatorial and
-algebraic. No step depends on a computational result.
+in the introduction and an additional comparison between level three
+and the highest input level that the proof does not require.
+No step of the proof depends on a computational result.
 
 \section*{Acknowledgments and Author Contributions}
 
@@ -959,13 +989,39 @@ addition in groups I: The classical setting},
 
 \bibitem{PlagneI}
 A.~Plagne, Optimally small sumsets in groups, I. The supersmall
-sumset property, the $\mu_G^{(k)}$ and the $\nu_G^{(k)}$ functions,
+sumsets property, the $\mu_G^{(k)}$ and the $\nu_G^{(k)}$ functions,
 \emph{Unif. Distrib. Theory} \textbf{1} (2006), no.~1, 27--44.
 
 \bibitem{PlagneII}
 A.~Plagne, Optimally small sumsets in groups, II. The hypersmall
-sumset property and restricted addition,
+sumsets property and restricted addition,
 \emph{Unif. Distrib. Theory} \textbf{1} (2006), no.~1, 111--124.
+
+\bibitem{Romman}
+Ali Romman,
+\href{https://doi.org/10.5281/zenodo.25175368}{Disproof of Bajnok's
+Conjecture 9 on the minimum size of restricted double sumsets in
+cyclic groups}, November~28, 2026, Zenodo 25175368.
+
+\bibitem{Wang}
+Yu-jie Wang,
+\href{https://arxiv.org/abs/2612.06900v1}{On three conjectures of
+Lev on restricted sumsets}, arXiv:2612.06900v1, December~4, 2026.
+
+\bibitem{WispiCyclic}
+\texttt{wispiANt},
+\href{https://github.com/wispiANt/lean-proofs/tree/a6315f764567a0e1cc0e71adca265a02a86d4930/cyclic-restricted-doubling}{The
+minimum size of a restricted double sum in a cyclic group},
+\texttt{wispiANt/lean-proofs}, commit \texttt{a6315f7},
+December~17, 2026. See \texttt{Bajnok.romman\_minimum}.
+
+\bibitem{WispiPlagne}
+\texttt{wispiANt},
+\href{https://github.com/wispiANt/lean-proofs/tree/5f9c7bc8479709ed4c59eff3b927f535d788c057/plagne-restricted-doubling}{Restricted
+doubling in groups with cyclic odd part},
+\texttt{wispiANt/lean-proofs}, commit \texttt{5f9c7bc},
+December~23, 2026. See \texttt{Plagne.plagne\_of\_wang} and
+Sections~2--6 of the informal proof.
 
 \end{thebibliography}
 \end{document}

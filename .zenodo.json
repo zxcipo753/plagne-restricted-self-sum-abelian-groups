@@ -2,7 +2,7 @@
   "title": "Plagne's Restricted Self-Sum Conjecture for All Abelian Groups",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-30",
   "access_right": "open",
   "license": "cc-by-4.0",
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Let A be a finite nonempty subset of an abelian group G, and let \u03bc_G(m) be the minimum of |C+C| over all m-element subsets of G. We prove that the sums of two distinct elements of A take at least \u03bc_G(|A|) \u2212 2 values, as conjectured by Plagne. The constant two is sharp. In finite groups of odd order we count the output levels of a weighted sum in a quotient by a subgroup of prime order. A reflection argument reduces the last estimate to a single coset. In even order the stabilizer of a sum across two cosets of an index-two subgroup controls both parts of the count. A finite quotient argument gives the result for arbitrary abelian groups.",
+  "description": "Let A be a finite nonempty subset of an abelian group G, and let \u03bc_G(m) be the minimum of |C+C| over all m-element subsets of G. We prove that the sums of two distinct elements of A take at least \u03bc_G(|A|) \u2212 2 values, as conjectured by Plagne. The constant two is sharp.\n\nTwo works posted before our December 30, 2026 release (v1.0.0) already give a route to the conjecture for all finite abelian groups. Yu-jie Wang's odd-order theorem (arXiv:2612.06900v1, December 4, 2026, equation (1.2) and Section 6) supplies the hypothesis of the index-two reduction by wispiANt (https://github.com/wispiANt/lean-proofs, commit 5f9c7bc, December 23, 2026). The general Lean theorem is conditional on this hypothesis.\n\nWe give an independent, completely self-contained proof using only Kneser's classical addition theorem and the structure theorem for finitely generated abelian groups. No step depends on an unrefereed 2026 preprint. For odd orders we count levels of fibre sizes over a quotient by a subgroup of prime order. In even order we complete the index-two argument by estimating two dense fibres together within the larger part. A finite quotient preserving the relevant sums gives a direct passage to all infinite abelian groups.\n\nWe illustrate the bound with Ali Romman's 19-element set in the cyclic group of order 444 (November 28, 2026, doi:10.5281/zenodo.25175368). Its 34 restricted sums disprove the cyclic prediction of 35. The cyclic result of wispiANt (commit a6315f7, December 17, 2026) gives the exact minimum of 34.",
   "keywords": [
     "additive combinatorics",
     "restricted sumsets",
