@@ -1,0 +1,971 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{21,42,65}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=linkink,
+  citecolor=linkink,urlcolor=linkink]{hyperref}
+\hypersetup{pdftitle={Plagne's Restricted Self-Sum Conjecture for All Abelian Groups},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\stab}{Stab}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+
+\title{Plagne's Restricted Self-Sum Conjecture\\for All Abelian Groups}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}
+  \and Peiwei Wu}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A$ be a finite nonempty subset of an abelian group $G$, and let
+$\mu_G(m)$ be the minimum of $|C+C|$ over all $m$-element subsets of $G$.
+We prove that the sums of two distinct elements of $A$ take at least
+$\mu_G(|A|)-2$ values, as conjectured by Plagne. The constant two is sharp.
+In finite groups of odd order we count the output levels of a weighted
+sum in a quotient by a subgroup of prime order. A reflection argument
+reduces the last estimate to a single coset. In even order the
+stabilizer of a sum across two cosets of an index-two subgroup controls
+both parts of the count. A finite quotient argument gives the result
+for arbitrary abelian groups.
+\end{abstract}
+
+\section{Introduction}
+
+Write the group law additively. For $B,C\subseteq G$ let
+$B+C=\{b+c:b\in B,\ c\in C\}$. For a finite set $A$ we write
+\[
+ S(A)=2^{\wedge}A=A\mathbin{\widehat{+}}A
+     =\{a+a':a,a'\in A,\ a\ne a'\}.
+\]
+For a positive integer $m\le |G|$ set
+\[
+ \mu_G(m)=\min_{|C|=m}|C+C|,\qquad
+ \widehat{\mu}_G(m)=\min_{|C|=m}|S(C)|,
+\]
+where both minima range over subsets of $G$. They exist even in an
+infinite group, since the families of possible cardinalities are
+nonempty sets of nonnegative integers.
+
+\begin{theorem}[Plagne's conjecture]\label{thm:main}
+For every abelian group $G$ and every finite nonempty set $A\subseteq G$
+of cardinality $m$,
+\[
+                         |S(A)|\ge \mu_G(m)-2.
+\]
+\end{theorem}
+
+\begin{corollary}[Comparison of minima]\label{cor:min}
+For every such $G$ and $m$ one has
+$\mu_G(m)-2\le\widehat{\mu}_G(m)\le\mu_G(m)$.
+\end{corollary}
+\begin{proof}
+Minimize the theorem over $A$. For the upper bound take an ordinary
+minimizer $C$ and use $S(C)\subseteq C+C$.
+\end{proof}
+
+The lower bound in Corollary~\ref{cor:min} is the comparison proposed
+by Plagne \cite{PlagneII} and recorded by Bajnok
+\cite[Conjecture~11 in the 2013 version]{BajnokCyclic}. It implies
+Theorem~\ref{thm:main} by the definition of the restricted minimum.
+Bajnok's 2018 discussion \cite{BajnokOpen} places this question alongside
+the related bounds of Lev \cite{Lev}. For the prime case and extensions
+of the Erd\H{o}s--Heilbronn problem see Dias da Silva and Hamidoune
+\cite{DiasHamidoune} and K\'arolyi \cite{Karolyi}.
+
+Let $C_n=\Z/n\Z$. In $C_7$ the set $\{0,1,2\}$ gives the three
+restricted sums $1,2,3$, while $\mu_{C_7}(3)=5$ by
+Proposition~\ref{prop:ordinary} below. Thus the constant is sharp.
+The set $\{0,1,3\}$ in the same group has three restricted sums and
+six ordinary sums. In particular, replacing $\mu_G(m)$ by $|A+A|$
+would give a false statement.
+
+\subsection*{The cyclic prediction and its scope}
+
+A stronger conjecture for cyclic groups predicts the exact restricted
+minimum \cite[Conjecture~9 in the 2013 version]{BajnokCyclic}.
+Bajnok's survey \cite[Theorem~8 and Problem~9 in the 2022 version]{BajnokWalk}
+distinguishes the upper bound from the question of equality. For
+$3\le m\le n$ the predicted value is $\min\{\mu_{C_n}(m),2m-4\}$
+if $n,m$ are both even, or if $2m-2$ divides $n$ and $m-1$ is not
+a power of two. In all other cases it is $\min\{\mu_{C_n}(m),2m-3\}$.
+
+For $(n,m)=(444,19)$ consider the subgroup $H=37C_{444}$ and the set
+\[
+ A=H\cup\{1+37j:j\in J\},\qquad
+ J=\{0,1,4,5,6,9,10\}\subset C_{12}.
+\]
+Here $|H|=12$ and $|A|=19$. Each element of $H$ has twelve ordered
+representations in $H+H$, at most two of them diagonal. The mixed
+sums fill $1+H$. In $2+H$ the ordinary and restricted counts are
+given by $J+J=C_{12}$ and $S(J)=C_{12}\setminus\{0,8\}$, respectively,
+as direct addition shows. Thus $|A+A|=36$ and $|S(A)|=34$.
+In the divisor formula \eqref{eq:formula}, the divisors below $37$
+are $1,2,3,4,6,12$, with costs $37,38,39,36,42,36$. All larger
+divisors cost at least $37$. Since $19$ is odd and $36\nmid444$,
+\[
+ 34=|S(A)|<35=\min\{\mu_{C_{444}}(19),2\cdot19-3\},
+ \qquad 34=\mu_{C_{444}}(19)-2.
+\]
+This disproves the exact prediction at these parameters. The theorem
+shows that the actual restricted minimum here is $34$.
+
+Questions about the exact order of an additive basis ask how many
+summands suffice to cover a group or all sufficiently large integers.
+Throughout this paper the number of summands is fixed at two, the
+summands must be distinct in $S(A)$, and the quantity to minimize is
+the number of values obtained.
+
+\subsection*{Plan of the proof}
+
+After the preliminaries in Section~\ref{sec:ordinary}, we proceed by
+strong induction on the group order. For odd orders we strengthen the
+assertion to an inequality for integer weights on a quotient
+(Section~\ref{sec:weighted}). At each level from the third onwards,
+Kneser's theorem controls the sum of the support with the set of indices
+reaching that level. If the estimates leave a deficit, reflection at a
+sum of minimum height determines which cosets can still contribute
+(Section~\ref{sec:reflection}). Section~\ref{sec:low} accounts for
+the two lowest levels. In even order we use the actual sum across an
+index-two decomposition (Section~\ref{sec:even}). At most two further
+cosets require a restricted estimate, and we bound their combined
+contribution. Finally we reduce a finitely generated group to a finite
+quotient chosen to preserve the relevant sums.
+
+\section{Ordinary sums and prime-order estimates}\label{sec:ordinary}
+
+The only external theorems needed in the proof are Kneser's addition
+theorem and the structure theorem for finitely generated abelian groups
+\cite[Section~5.2]{DummitFoote}. In particular a finite abelian group
+has a subgroup of each order dividing its order. Indeed, in a product
+of cyclic prime-power groups one can distribute the desired prime
+exponents among the factors and take the product of the corresponding
+subgroups.
+
+For a set $V$ in a group write $\stab(V)=\{g:g+V=V\}$. For nonempty
+finite sets $B,C$ in an abelian group, Kneser's theorem
+\cite{Kneser53,Kneser56} gives, with $H=\stab(B+C)$,
+\begin{equation}\label{eq:kneser}
+                 |B+C|\ge |B+H|+|C+H|-|H|.
+\end{equation}
+
+\begin{lemma}[Representations]\label{lem:reps}
+Each $k\in B+C$ has at least $|B|+|C|-|B+C|$ ordered representations
+in $B\times C$. In particular, a unique representation implies
+$|B+C|\ge |B|+|C|-1$.
+\end{lemma}
+\begin{proof}
+Fix $k=b+c$. In $(b+H)\times(c+H)$ there are $|H|$ pairs summing to
+$k$, each coordinate determining the other. At most
+$(|B+H|-|B|)+(|C+H|-|C|)$ of these pairs are lost on passing to
+$B\times C$. Now use \eqref{eq:kneser}.
+\end{proof}
+
+\begin{proposition}[Ordinary minimum]\label{prop:ordinary}
+If $|G|=n$ is finite and $1\le m\le n$, then
+\begin{equation}\label{eq:formula}
+ \mu_G(m)=M(n,m),\qquad
+ M(n,m)=\min_{d\mid n}d\bigl(2\ceil{m/d}-1\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We include the argument for this classical formula
+\cite{EKP,PlagneI}. For any $m$-set $C$, put $d=|\stab(C+C)|$.
+The union of stabilizer cosets meeting $C$ has size at least
+$d\ceil{m/d}$, so \eqref{eq:kneser} gives the lower bound.
+
+First we construct, in each finite abelian group of order $N$, a
+$j$-set with at most $2j-1$ ordinary sums for every $1\le j\le N$.
+Induct on $N$, starting at $N=1$. Take a subgroup of prime index
+and order $h$, and let $g$ represent a generator of the quotient.
+Write $j=sh+r$ with $1\le r\le h$. Fill the cosets represented by
+$ig$ for $0\le i<s$, and in the coset of $sg$ put a translate of
+an $r$-set supplied by induction in the subgroup. Sums involving a
+full earlier coset have indices in $0,\ldots,2s-1$ before reduction,
+so use at most $2sh$ positions. Sums within the last part add at
+most $2r-1$ positions.
+
+For each $d\mid n$, apply the construction in the quotient by a
+subgroup of order $d$, with $j=\ceil{m/d}$. Take any $m$ elements
+in the inverse image. Their sums occupy at most $2j-1$ cosets of
+size $d$. Minimizing over $d$ proves the formula.
+\end{proof}
+
+We use monotonicity of $M(n,m)$ in $m$ and two consequences of
+\eqref{eq:formula}. If $e\mid n$, $a$ is a nonnegative multiple of
+$e$, $1\le v\le e$ and $m\le a+v$, then
+\begin{equation}\label{eq:shift}
+                    M(n,m)\le 2a+M(e,v).
+\end{equation}
+Indeed, a minimizing divisor of $e$ also divides $a$. If $e\mid n$,
+$1\le x\le n/e$ and $m\le ex$, then
+\begin{equation}\label{eq:scale}
+                    M(n,m)\le eM(n/e,x).
+\end{equation}
+Here we multiply a minimizing divisor of $n/e$ by $e$.
+Also $M(n,x)\le M(h,x)$ when $h\mid n$ and $x\le h$.
+
+\begin{lemma}[Prime fibres]\label{lem:prime}
+For nonempty subsets $B,C$ of the field $\Fp$ of prime order $p$,
+\[
+ |B+C|\ge\min(p,|B|+|C|-1),\qquad
+ |S(B)|\ge\min(p,2|B|-3).
+\]
+\end{lemma}
+\begin{proof}
+The first bound follows from \eqref{eq:kneser}, since the stabilizer
+is trivial or the sum is full. We give the interpolation proof of the
+two-summand restricted estimate \cite{DiasHamidoune,ANR}.
+Put $u=|B|$. For $u=1$ the claim is immediate. If $2u-3\ge p$,
+then $|B\cap(k-B)|\ge 2u-p\ge3$ for every $k$. Here $p$ is odd,
+so at most one of these representations is diagonal.
+
+Suppose $u\ge2$ and $2u-3<p$. If $|S(B)|\le 2u-4$, enclose $S(B)$
+in a set $T$ of $2u-4$ residues. The polynomial
+\[
+ P(X,Y)=(X-Y)\prod_{t\in T}(X+Y-t)
+\]
+vanishes on $B\times B'$ for any $(u-1)$-element subset $B'$ of $B$.
+Yet its coefficient of $X^{u-1}Y^{u-2}$ is
+\[
+ \binom{2u-4}{u-2}-\binom{2u-4}{u-1}
+     =\frac{1}{u-1}\binom{2u-4}{u-2}\ne0\quad\text{in }\Fp.
+\]
+For completeness, on a grid $I\times J$ with $|I|=a+1$, $|J|=b+1$,
+the coefficient of $X^aY^b$ in a polynomial $P$ of total degree at
+most $a+b$ equals
+\[
+ \sum_{i\in I,\ j\in J}
+ \frac{P(i,j)}
+ {\displaystyle\prod_{i'\in I\setminus\{i\}}(i-i')
+  \prod_{j'\in J\setminus\{j\}}(j-j')}.
+\]
+Indeed, for any polynomial $R$ of degree at most $a$ the identity
+\[
+ R(X)=\sum_{i\in I} R(i)
+        \prod_{i'\in I\setminus\{i\}}\frac{X-i'}{i-i'}
+\]
+holds because the two sides have degree at most $a$ and agree at all
+$a+1$ nodes. Compare coefficients of $X^a$ and use the analogous
+identity in $Y$. Every monomial other
+than $X^aY^b$ in the total degree range has at least one exponent too
+small, so its contribution to the grid sum is zero. This proves the
+identity and contradicts the vanishing on $B\times B'$.
+\end{proof}
+
+\section{A weighted assertion in odd order}\label{sec:weighted}
+
+For a finite abelian group of order $n$ the goal is $|S(A)|\ge M(n,m)-2$.
+We prove this for all finite abelian groups by strong induction on $n$.
+At each odd $n>1$ we prove the following weighted assertion first,
+retaining it as part of the induction. The unweighted case $n=1$
+is immediate.
+
+Let $p$ be an odd prime and let $Q$ be an abelian group of odd order
+$q$, with $pq=n$. For a nonzero function $w:Q\to\{0,1,\ldots,p\}$
+write $w_i=w(i)$ and $m=\sum_{i\in Q}w_i$. At an output $k\in Q$ set
+\begin{equation}\label{eq:b}
+ b(k)=\min\left(p,\ \max\left(\{0\}\cup
+    \{w_i+w_j-1-2\mathbf{1}_{i=j}:i+j=k,\ w_iw_j>0\}\right)\right).
+\end{equation}
+Thus distinct indices give height $w_i+w_j-1$ and a repeated index
+gives height $2w_i-3$, with all heights confined to $[0,p]$.
+
+\begin{proposition}[Weighted bound]\label{prop:weights}
+For every such $p,Q,w$ one has
+\begin{equation}\label{eq:weighted}
+                         \sum_{k\in Q} b(k)\ge M(pq,m)-2.
+\end{equation}
+\end{proposition}
+
+To see the implication for groups of order $n$, take a subgroup $P$
+of prime order $p$ in $G$, put $Q=G/P$, and choose representatives
+$s(i)$ of its cosets. Identify $P$ with the additive group of $\Fp$
+and write $A\cap(s(i)+P)=s(i)+A_i$, where $w_i=|A_i|$.
+For $i+j=k$ the contribution in the output coset, after subtracting
+$s(k)$, is a translate by $s(i)+s(j)-s(k)$ of $A_i+A_j$ if $i\ne j$,
+or of $S(A_i)$ if $i=j$. By Lemma~\ref{lem:prime} the size of the
+union in this coset is at least $b(k)$. Summing proves the finite
+conclusion at this odd order once \eqref{eq:weighted} is established.
+
+\begin{remark}[Choice of representatives]
+Only the largest individual lower bound in a coset enters
+\eqref{eq:b}. The translations for different pairs may differ.
+In particular, we need no splitting of the extension $G$ of $Q$ by $P$.
+\end{remark}
+
+\subsection{Input and output levels}
+
+We now prove Proposition~\ref{prop:weights} under the induction
+hypotheses at all smaller orders. The argument continues through
+Section~\ref{sec:low}. In $Q$ and all its quotients, doubling is
+bijective. Thus the involution $i\mapsto k-i$ has exactly one fixed
+point in each such group for any given $k$ there.
+
+For $1\le j\le p$ put
+\[
+ X_j=\{i:w_i\ge j\},\quad x_j=|X_j|,\qquad
+ F_j=\{k:b(k)\ge j\},\quad f_j=|F_j|.
+\]
+Write $r=\max_i w_i$, $X=X_1$, $x=|X|$, $U=X+X$, $u=|U|$, and set
+\[
+ L=\min_{k\in U}b(k),\qquad t=2x-u,\qquad
+ E=2m-\sum_k b(k)=2\sum_{j=1}^p x_j-\sum_{j=1}^p f_j .
+\]
+We argue by contradiction. If \eqref{eq:weighted} fails, the divisor
+$1$ gives
+\begin{equation}\label{eq:failure}
+             \sum_k b(k)\le M(n,m)-3\le 2m-4,\qquad E\ge4 .
+\end{equation}
+If $r=1$, the sum of the heights is $|S(X)|$ and the induction
+hypothesis in $Q$ suffices, since $M(n,x)\le M(q,x)$. If $L=p$,
+then $\sum_k b(k)=pu\ge pM(q,x)\ge M(n,m)$ by \eqref{eq:scale}.
+Hence $r\ge2$ and $L<p$.
+
+\begin{lemma}[Cosets at a level]\label{lem:level}
+For $\varnothing\ne Y\subseteq X$ put $V=X+Y$, $D=\stab(V)$ and
+$d=|D|$. Define integers $\ell,c,\alpha,\beta$ by
+\[
+ |Y+D|=\ell d,\qquad |X+D|=(\ell+c)d,\qquad
+ \alpha=(\ell+c)d-x,\qquad \beta=\ell d-|Y|.
+\]
+Thus $\ell\ge1$, $c\ge0$, and $\alpha,\beta$ count the missing
+positions of $X,Y$ in their respective occupied cosets. Write
+$T=x-|Y|=cd-\alpha+\beta$. Then
+\begin{align}
+ |V|&=(2\ell+c-1)d+\eta,\qquad \eta\in d\Z_{\ge0},\label{eq:eta}\\
+ |V|-2|Y|&\ge(c-1)d+2\beta=T-d+\alpha+\beta.\label{eq:excess}
+\end{align}
+If $V\subsetneq U$, then $c\ge1$. Let $g$ count the $D$-cosets
+meeting $U\setminus V$. In this case
+\begin{equation}\label{eq:g}
+              t\le(c-1)d-(g-2)(d-\alpha)-\eta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Kneser's theorem gives \eqref{eq:eta} since $V$ is a union of
+$D$-cosets. Subtraction gives \eqref{eq:excess}. If $c=0$, then
+$Y+D=X+D$ and $U\subseteq X+(Y+D)=V$. Finally, each coset meeting
+$U\setminus V$ contains at least $d-\alpha$ elements of $U$. Indeed,
+fix one summand from a representation and vary the other throughout
+the part of $X$ in its coset. Thus $u\ge |V|+g(d-\alpha)$, giving
+\eqref{eq:g}.
+\end{proof}
+
+For $3\le j\le r$ put $V_j=X+X_j$. Then $V_j\subseteq F_j$, since
+a repeated index of weight at least $j$ contributes at least
+$2j-3\ge j$ before truncation. For $j>L$ in this range a minimum
+output is outside $F_j$, so $V_j\subsetneq U$. Applying
+Lemma~\ref{lem:level} to $Y=X_j$ gives
+\begin{equation}\label{eq:delta}
+ \delta_j:=f_j-2x_j\ge (c-1)d+2\beta\ge0.
+\end{equation}
+Whenever several levels occur together, subscripts on the parameters
+of Lemma~\ref{lem:level} specify the level used. One more contribution
+will be useful. If $2\le r<p$, then
+\begin{equation}\label{eq:extra}
+                         f_{r+1}\ge x_r-1 .
+\end{equation}
+Indeed, add a fixed member of $X_r$ to its other members and use
+$2r-1\ge r+1$.
+
+\subsection{Maximum weight two}
+
+Suppose $r=2$. Put $Y=X_2$, $y=|Y|$, $V=X+Y$ and $v=|V|$.
+We have $V\subseteq F_1$, $F_2\subseteq V$ and
+$f_2=v-z$ with $0\le z\le y$. Each element of $V\setminus F_2$
+has only a diagonal representation in $X\times Y$, necessarily
+unique by bijectivity of doubling. Also $F_3$ contains $S(Y)$,
+so $f_3\ge y-1$ by fixing one summand. If $v\ge x+y-1$, then
+\[
+ E\le 2(x+y)-2v+z-(y-1)\le3,
+\]
+contrary to \eqref{eq:failure}. Otherwise Lemma~\ref{lem:reps} gives
+$z=0$. With the parameters of Lemma~\ref{lem:level}, if $\ell\ge2$,
+then
+\[
+ E\le 2(d-\alpha-\beta)-(\ell d-\beta-1)\le1.
+\]
+If $\ell=1$, translate $Y$ into $D$. Induction there gives
+$|S(Y)|\ge M(d,y)-2$, as translation preserves the count. Since
+$v\ge x$ and $d\mid v$, \eqref{eq:shift} gives
+\[
+ \sum_k b(k)\ge2v+M(d,y)-2\ge M(n,x+y)-2.
+\]
+This rules out $r=2$. In the rest of the odd-order argument $r\ge3$.
+
+\section{Reflection and the highest input level}\label{sec:reflection}
+
+We first isolate a way of completing the induction when the maximum
+weight is $p$. We then show how a minimum height $L\ge2$ leads either
+to this situation or to a direct estimate.
+
+\subsection{A single coset left to count}
+
+\begin{lemma}[Descent to one coset]\label{lem:descent}
+Suppose $r=p$ and use the parameters of Lemma~\ref{lem:level} for
+$Y=X_r$. If $g=1$ and either $\eta=0$ or $c=1$, then
+\eqref{eq:weighted} holds.
+\end{lemma}
+\begin{proof}
+Every point of $V_r$ has height $p$. Fix $k\in U$ of height $L<p$.
+Thus $k+D$ is the only coset meeting $U$ outside $V_r$. Of the
+$\ell+c$ cosets meeting $X$, exactly $c$ are disjoint from $X_r$.
+In $Q/D$, every representation of $k+D$ by two occupied cosets
+uses only these $c$ cosets. Indeed, if one met $X_r$, the sum
+coset would meet the $D$-periodic set $V_r$ and hence lie in it.
+
+We claim that reflection about this output, $I\mapsto(k+D)-I$ in
+$Q/D$, permutes the $c$ cosets. For $c=1$ this follows from the
+existence of a representation. For $\eta=0$ the image of $U$ has
+size $(2\ell+c-1)+1=2\ell+c$. Lemma~\ref{lem:reps} in $Q/D$ gives
+at least $2(\ell+c)-(2\ell+c)=c$ ordered representations.
+Each first coset determines the second, proving the claim.
+
+Call $\sum_{i\in I} w_i$ the mass in a coset $I$. Two different
+cosets paired by this reflection have combined mass at most $pd$.
+In fact $i\mapsto k-i$ pairs their positions. If both weights are
+positive they sum to at most $L+1\le p$ by \eqref{eq:b}, and if one
+is zero the same bound $p$ is automatic. There is at most one
+self-paired coset, since $Q/D$ has odd order.
+
+If $c$ is even, there is no fixed coset among the $c$. Hence
+$m\le(\ell+c/2)pd$. The divisor $pd$ gives
+\[
+ M(n,m)\le(2\ell+c-1)pd\le p|V_r|.
+\]
+If $c$ is odd, let $W$ be the unique fixed coset and put
+\[
+ a=\bigl(\ell+(c-1)/2\bigr)pd,\qquad v=\sum_{i\in W}w_i.
+\]
+Then $1\le v\le pd$, $m\le a+v$, and the contribution from $V_r$
+is at least $2a$. Write $W=i_0+D$ for a representative $i_0\in Q$.
+The weights $w_{i_0+i}$ for $i\in D$ define a profile on $D$.
+Its outputs, translated by $2i_0$, lie in $k+D$, and their heights
+are bounded above by the original heights there. Since $V_r$ is
+nonempty and proper in $U$, $D$ is proper in $Q$. The weighted
+induction hypothesis at order $pd<n$ and \eqref{eq:shift} now give
+\[
+ \sum_k b(k)\ge 2a+M(pd,v)-2\ge M(n,m)-2. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Why the divisor matters]
+Take $Q=C_{15}$ and $p=5$. Assign weights $5,2,0$ according as the
+index is $0,1,2$ modulo $3$. Then $m=35$ and the three output
+heights, in the same order, are $5,5,3$. Their total over $Q$ is
+$65=M(75,35)$, below $2m-3=67$. The two classes of height five
+constitute $V_5$. The remaining class comes from adding the class
+of weight two to itself, as in Lemma~\ref{lem:descent}.
+\end{remark}
+
+\begin{lemma}[Criterion at the highest level]\label{lem:top}
+Suppose $r>L$, and put $J=x_r-1$ if $r<p$ and $J=0$ if $r=p$.
+The bound
+\begin{equation}\label{eq:criterion}
+                      E\le t+2-\delta_r-J
+\end{equation}
+is incompatible with \eqref{eq:failure}.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:level} to $Y=X_r$. Since $V_r\subsetneq U$,
+choose $k\in U\setminus V_r$. None of its representations in $X+X$
+uses an index in $X_r$. By Lemma~\ref{lem:reps} there are at least
+$t$ representations. Hence
+\[
+ (c-1)d+2\beta\le\delta_r\le t-2,\qquad
+ t\le x-x_r=cd-\alpha+\beta .
+\]
+Thus $\alpha+\beta\le d-2$. If $g\ge2$, \eqref{eq:g} yields
+$t\le(c-1)d$, which is impossible. With $g=1$ the same bound
+\eqref{eq:g} reads $t\le cd-\alpha-\eta$. A positive $\eta$ would
+be at least $d$, again impossible. Thus $\eta=0$.
+
+If $r<p$, use $x_r=\ell d-\beta$ in \eqref{eq:criterion} to get
+\[
+ E\le cd-\alpha+2-(c-1)d-2\beta-(\ell d-\beta-1)
+   =(1-\ell)d+3-\alpha-\beta\le3 .
+\]
+Thus $r=p$ and Lemma~\ref{lem:descent} contradicts
+\eqref{eq:failure}.
+\end{proof}
+
+\subsection{Minimum height at least two}
+
+Let $L\ge2$. Choose any $k\in U$ of height $L$ and put
+$P=X\cap(k-X)$, $\rho=|P|$. Lemma~\ref{lem:reps} gives $\rho\ge t$.
+In $P$, two distinct indices interchanged by $i\mapsto k-i$ have
+weight sum at most $L+1$. At the possible fixed index we have
+$2w_i\le L+3$. In particular all weights in $P$ are at most $L$,
+using integrality when $L=2$. Consequently
+\[
+ 2\sum_i\min(w_i,L)\le 2L(x-\rho)+(L+1)\rho+2 .
+\]
+The first $L$ output levels each have size $u$. Subtracting $Lu$
+and then accounting for higher levels gives
+\begin{equation}\label{eq:trunc}
+ E\le t+2-(L-1)(\rho-t)
+     -\sum_{L<j\le r}\delta_j
+     -\sum_{\max(L,r)<j\le p} f_j .
+\end{equation}
+Empty sums are zero. In particular $t\ge2$ by \eqref{eq:failure}
+and \eqref{eq:delta}. For $L<r$, \eqref{eq:trunc} and
+\eqref{eq:extra} imply \eqref{eq:criterion}, so
+Lemma~\ref{lem:top} settles this case.
+
+\subsection{Minimum height at least the maximum weight}
+
+It remains in this section to consider $L\ge r$. Let $H=\stab(U)$,
+$h=|H|$, $|X+H|=Kh$, and $a=Kh-x$. Since $u<2x\le2Kh$, Kneser's
+theorem and divisibility by $h$ give
+\[
+                    u=(2K-1)h,\qquad t=h-2a .
+\]
+If $k+H$ has a representation by two distinct occupied $H$-cosets,
+then each order of this pair yields at least $h-a$ representations
+of $k$. This follows by reflecting one coset onto the other, as
+there are at most $a$ missing positions in the two together.
+Thus $\rho\ge2(h-a)=t+h$. Equation~\eqref{eq:trunc} would give
+$E\le t+2-(L-1)h\le2$. Hence the only representation modulo $H$
+uses one self-paired coset $W$ twice.
+
+Pair all positions of $W$ under $i\mapsto k-i$, now allowing zero
+weights. A nonfixed pair still has weight sum at most $L+1$, since
+$r\le L$. Therefore
+\begin{equation}\label{eq:mass}
+                 2\sum_{i\in W}w_i\le (L+1)h+2 .
+\end{equation}
+In the other $K-1$ occupied cosets write the total mass as
+$L(K-1)h-F$, with $F\ge0$. At least $(K-1)h-F$ positions there
+have weight $L$. By fixing one of them and adding the others we
+obtain at least $(K-1)h-F-1$ outputs above level $L$, since
+$2L-1\ge L+1$ and $p>L$. The bound is vacuous if there is no
+such position. It follows that
+\begin{align*}
+ E&\le (L+1)h+2+2L(K-1)h-2F\\
+  &\hspace{2em}{}-L(2K-1)h-\bigl((K-1)h-F-1\bigr)\\
+  &=h+3-(K-1)h-F .
+\end{align*}
+Thus $K=1$ by \eqref{eq:failure}. All weights are supported on
+$W$ and $U=W+W$ is a single $H$-coset.
+
+\paragraph{Odd minimum height.}
+If $m\le (L+1)h/2$, the divisor $h$ gives
+$M(n,m)\le Lh\le\sum_k b(k)$. Otherwise \eqref{eq:mass} forces
+$m=(L+1)h/2+1$. For \emph{each} output of minimum height the
+reflection estimate \eqref{eq:mass} is now an equality. Thus its
+fixed input has weight $(L+3)/2$. The $s$ outputs of minimum height
+give $s$ distinct such inputs. Their distinct-pair sums give at
+least $s-1$ outputs of height at least $L+2$, as $p,L$ are both
+odd and $p>L$. The $h-s$ outputs above the minimum already have
+height at least $L+1$. Hence
+\[
+ \sum_k b(k)\ge Lh+(h-s)+(s-1)=(L+1)h-1=2m-3 ,
+\]
+contradicting \eqref{eq:failure}.
+
+\paragraph{Even minimum height.}
+Write $L=2b$ and put $Z=\{i\in W:w_i\ge b+1\}$. A nonfixed
+pair contributes at most $2b$ unless it meets $Z$, and then at most
+$2b+1$. The fixed index has weight at most $b+1$. This proves
+$m\le bh+|Z|$. If $m\le bh$, the divisor $h$ suffices. Otherwise
+$Z$ is nonempty and $S(Z)\subseteq F_{L+1}$. Translate $Z$ into
+$H$ and apply the unweighted induction hypothesis there, valid since
+$h\le q<n$. By \eqref{eq:shift},
+\[
+ \sum_k b(k)\ge 2bh+|S(Z)|\ge 2bh+M(h,|Z|)-2\ge M(n,m)-2 .
+\]
+We have ruled out $L\ge2$.
+
+\section{Losses at levels one and two}\label{sec:low}
+
+Assume $L\le1$ and $r\ge3$. At the first two levels the inclusions
+used in \eqref{eq:delta} can fail on a diagonal. Set
+\[
+ Y=X_2,\quad y=|Y|,\quad V_2=X+Y,\quad v=|V_2|,
+ \qquad z_0=u-f_1,\quad z=v-f_2 .
+\]
+We have $F_2\subseteq V_2\subseteq F_1\subseteq U$. Each output in
+$U\setminus F_1$ is represented in $X+X$ by just one pair $(i,i)$,
+with $w_i=1$. Each output in $V_2\setminus F_2$ is represented in
+$X+Y$ by just one pair $(i,i)$, with $w_i=2$. Indeed, a distinct
+pair would attain the relevant level, and doubling is injective.
+Call $i$ the centre of the lost output. In particular $z_0\le x-y$.
+
+\subsection{Accounting for the two losses}
+
+Put $E_2=2(x+y)-f_1-f_2$. Then
+\begin{equation}\label{eq:account}
+ E=E_2-\sum_{j=3}^{r}\delta_j-\sum_{j=r+1}^p f_j ,
+\end{equation}
+where all subtracted terms are nonnegative by \eqref{eq:delta}.
+
+If $z=0$, then $V_2=F_2\subsetneq U$, so $v\ge2y$ by
+\eqref{eq:excess} with $c\ge1$. Hence $E_2\le t+z_0$. If also
+$z_0=0$, equations \eqref{eq:account} and \eqref{eq:extra} give
+the criterion \eqref{eq:criterion}, a contradiction. If $z_0>0$,
+Lemma~\ref{lem:reps} gives $t\le1$, so $E_2\le1+z_0$.
+
+If $z>0$, the unique representation in $X+Y$ gives $v\ge x+y-1$.
+Using first $f_1\ge v$ and then $f_1=u-z_0$ gives
+\begin{equation}\label{eq:two}
+ E_2\le 2+z,\qquad
+ E_2\le t+1+z-(x-y-z_0)\le t+1+z .
+\end{equation}
+
+Let $\mathcal C$ consist of the centres of $V_2\setminus F_2$ if
+$z>0$, and of $U\setminus F_1$ otherwise. Write $Z=|\mathcal C|$,
+so $Z=z$ or $Z=z_0$, respectively. In both cases $E_2\le Z+2$,
+$\mathcal C\subseteq X\setminus X_3$, and the doubled centres lie
+outside $V_3$. For every $3\le j\le r$ we have
+\begin{equation}\label{eq:holes}
+ \delta_j\le Z-2,\qquad Z\le x-x_j,\qquad
+ \alpha_j+\beta_j\le d_j-2 .
+\end{equation}
+The first inequality follows from \eqref{eq:account} and $E\ge4$.
+For the last one use \eqref{eq:excess} with $T=x-x_j$.
+Every centre belongs to a $D_j$-coset disjoint from $X_j$.
+Otherwise its double would lie in $V_j$, by $D_j$-periodicity.
+
+\subsection{Cosets meeting the highest input level}
+
+Use the parameters of Lemma~\ref{lem:level} for $Y=X_r$ in this
+subsection. If $c=1$, all the centres lie in the only occupied
+coset $W$ disjoint from $X_r$, so $Z\le d$. If $r<p$, then
+\eqref{eq:account}, \eqref{eq:delta} and \eqref{eq:extra} give
+\[
+ E\le d+2-2\beta-(\ell d-\beta-1)\le3 .
+\]
+If $r=p$, each representation of an element of $U\setminus V_r$
+uses two positions in $W$. In fact any coset meeting $X_r$ would
+put the entire output coset in $V_r$. Thus $g=1$ and
+Lemma~\ref{lem:descent} applies.
+
+We must therefore have $c_r\ge2$. Now $\delta_r\ge d_r$ by
+\eqref{eq:delta}, whence $Z>d_r$. If $z=0$, the centres of the
+$z_0$ losses meet at least two $D_r$-cosets. In each such coset
+choose one centre $i$. Reflection about $2i$ preserves the coset.
+Since $2i$ is uniquely represented in $X+X$, at most one position
+in each nonfixed pair can belong to $X$. At most $(d_r+1)/2$
+positions of the coset are occupied. The two cosets together give
+$\alpha_r\ge d_r-1$, contrary to \eqref{eq:holes}. Thus $z>0$.
+
+\subsection{Comparing level three with the highest level}
+
+From now on, unsubscripted parameters $D,d,\ell,c,\alpha,\beta,g$
+refer to $Y=X_3$. Keep the subscript $r$ for $X_r$.
+The $z$ centres all have weight two. Their occupied $D$-cosets
+have distinct doubles in $Q/D$, each outside $V_3$. A coset with
+$s$ centres gives at least $s-1$ elements of $F_3$ in its double,
+by adding one centre to the others. Since at most $g$ cosets
+contain centres, we obtain
+\[
+ \delta_3\ge |V_3|-2x_3+z-g\ge(c-1)d+2\beta+z-g .
+\]
+If $g\ge2$, then \eqref{eq:account}, \eqref{eq:two} and \eqref{eq:g}
+give
+\[
+ E\le t+1+z-\delta_3
+   \le 1+g-(g-2)(d-\alpha)-2\beta\le3,
+\]
+where $d-\alpha\ge2$ by \eqref{eq:holes}. Thus $g=1$ and all the
+centres lie in a single $D$-coset $W$. Since $z\le d$ and
+$\delta_3\le z-2$, \eqref{eq:delta} forces $c=1$. In particular
+$r>3$, because $c_r\ge2$.
+
+The other $\ell$ occupied cosets meet $X_3$ and together have at
+most $\beta$ positions missing from $X$, since $X_3\subseteq X$.
+There are at most $d-\alpha+\beta$ positions of $X$ in $W$. Thus
+$z\le d-\alpha+\beta$, and
+\begin{equation}\label{eq:left}
+ E_2-\delta_3\le z+2-2\beta\le d-\alpha+2 .
+\end{equation}
+We claim $\delta_r\ge d-\alpha$. If $V_r=V_3$ then $d_r=d$ and
+$\delta_r\ge d_r$ already. Otherwise take $k\in V_3\setminus V_r$
+and write $k=i+j$ with $i\in X$ and $j\in X_3$. In $i+D$, at most
+$\alpha$ positions are missing from $X$. In $j+D$, at most
+$\beta+x_3-x_r$ positions are missing from $X_r$. Reflection
+about $k$ pairs the two cosets, and no pair belongs to
+$X\times X_r$. Covering all $d$ pairs by missing positions yields
+\[
+ \alpha+\beta+x_3-x_r\ge d,\qquad
+ x-x_r=d-\alpha+\beta+x_3-x_r\ge 2(d-\alpha).
+\]
+As $c_r\ge2$, \eqref{eq:delta} gives
+\[
+ \delta_r\ge(c_r-1)d_r+2\beta_r
+ \ge \tfrac12(c_rd_r-\alpha_r+\beta_r)=\tfrac12(x-x_r).
+\]
+This proves the claim. Since $3$ and $r$ are distinct levels,
+\eqref{eq:account} and \eqref{eq:left} give $E\le2$, the final
+contradiction to \eqref{eq:failure}. This proves
+Proposition~\ref{prop:weights} and the finite induction step for odd
+$n$.
+
+\section{The induction step in even order}\label{sec:even}
+
+Let $|G|=2h$. We assume the finite conclusion for all orders below
+$2h$. We will split $G$ into two cosets and use the period of the
+sum across them. The following estimate handles two additional
+cosets whose only representations in a quotient are diagonal.
+
+\begin{lemma}[Two dense fibres]\label{lem:dense}
+Let $D$ be an abelian group of order $d<2h$. Suppose $B_1,B_2\subseteq D$
+have sizes $m_1,m_2$ with $m_1+m_2\ge d+c$, where $1\le c\le d$.
+Then
+\begin{equation}\label{eq:dense}
+              |S(B_1)|+|S(B_2)|\ge d+M(d,c)-2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Both sizes are at least $c$. If one restricted sum is full, use
+induction and monotonicity on the other. Assume both miss a value
+and order the sizes so that $m_1\ge m_2$. Since $m_1>d/2$,
+$B_1+B_1=D$ by intersecting $B_1$ with each reflection $k-B_1$.
+In fact $M(d,m_1)=d$ by the same argument for every set of this size.
+
+If $2x=0$ for every $x\in D$, restriction removes only zero from
+each ordinary self-sum. Thus the two counts are at least $d-1$
+and $M(d,c)-1$, as required.
+
+Otherwise put $\tau=|\{x\in D:2x=0\}|$. This is the order of a
+proper subgroup, so $\tau\le d/2$ and $d\ge3$. For a value $k$
+missing from $S(B_i)$ every element of $B_i\cap(k-B_i)$ solves
+$2x=k$. There are at most $\tau$ solutions, so
+\[
+ 2m_i-d\le\tau,\qquad m_i\le(d+\tau)/2\le3d/4,\qquad c\le\tau ,
+\]
+where the last inequality follows by adding the two size bounds.
+If $m_2>d/2$, induction gives at least $2d-4$ sums in total.
+This suffices since $M(d,c)\le\tau\le d-2$, using the divisor $\tau$.
+If $m_2\le d/2$, then
+\[
+                 m_2\ge d+c-3d/4=c+d/4 .
+\]
+Consequently $c\le d/4$ and $m_2\ge2c$. Fixing one summand gives
+$|S(B_2)|\ge m_2-1\ge2c-1\ge M(d,c)$. The first set contributes
+at least $d-2$ by induction.
+\end{proof}
+
+\subsection{The period of the mixed sum}
+
+Choose an index-two subgroup $H$ of $G$ and $g\notin H$. Translating
+$A$ if necessary, write
+\[
+ A=B\cup(g+C),\qquad B,C\subseteq H,\qquad
+ x=|B|\ge y=|C|,\qquad m=x+y .
+\]
+If $y=0$, use induction in $H$ and $M(2h,x)\le M(h,x)$. Otherwise
+put $v=|B+C|$. The sums in $g+B+C$ use distinct inputs and lie
+outside $H$, while $S(B)$ lies in $H$. Hence
+\begin{equation}\label{eq:split}
+           |S(A)|\ge v+|S(B)|\ge v+M(h,x)-2 .
+\end{equation}
+When $v\ge M(h,x)$ this suffices by \eqref{eq:scale} with $e=2$
+and $m\le2x$. When $m-1\le v<M(h,x)$ we have $M(h,x)\ge m$,
+so \eqref{eq:split} gives $2m-3$, again sufficient.
+
+Assume henceforth $v<M(h,x)$ and $v\le m-2$. Let
+$D=\stab(B+C)$ in $H$ and $d=|D|$. Suppose $B,C$ occupy $r,s$
+cosets of $D$, respectively, and write $x=rd-a$, $y=sd-b$.
+Kneser's theorem gives $v\ge(r+s-1)d$. The next multiple of $d$
+is at least $m$, so
+\begin{equation}\label{eq:mixed}
+ v=(r+s-1)d,\qquad m=v+c,\qquad c=d-a-b\ge2 .
+\end{equation}
+In particular $a+b\le d-2$.
+
+\subsection{Counting sums within the larger part}
+
+Let $P$ be the image of $B$ in $H/D$. As $x\le rd$,
+\eqref{eq:scale} gives
+\[
+             dM(h/d,r)\ge M(h,x)>(r+s-1)d .
+\]
+It follows from Proposition~\ref{prop:ordinary} and induction in
+$H/D$ that $|P+P|\ge r+s$ and $|S(P)|\ge r+s-2$. Each output of
+$S(P)$ supplies an entire $D$-coset in $S(B)$. Indeed the parts of
+$B$ in any two different occupied cosets have combined size at least
+$2d-a>d$, so one intersects every appropriate reflection of the
+other, and their inputs are necessarily distinct.
+
+We prove
+\begin{equation}\label{eq:larger}
+                     |S(B)|\ge v+M(d,c)-2 .
+\end{equation}
+There are three possibilities.
+\begin{itemize}
+\item If $|S(P)|\ge r+s$, the full cosets already give $v+d$,
+and $M(d,c)\le d$.
+\item If $|S(P)|=r+s-1$, the full cosets give $v$. Choose an
+output of $(P+P)\setminus S(P)$. It comes from doubling an occupied
+coset whose part in $B$ has size at least $d-a\ge c$. Translate
+that part into $D$ and apply induction to obtain at least
+$M(d,c)-2$ additional sums.
+\item If $|S(P)|=r+s-2$, the full cosets give $v-d$. Choose two
+different outputs of $(P+P)\setminus S(P)$, and for each choose an
+input coset that doubles to it. These input cosets are different,
+so their parts in $B$ have combined size at least
+$2d-a\ge d+c$. Translate each part separately into $D$ and apply
+Lemma~\ref{lem:dense}. The two original output cosets are disjoint,
+so the counts in \eqref{eq:dense} add and give at least
+$d+M(d,c)-2$ more sums.
+\end{itemize}
+This proves \eqref{eq:larger}. By \eqref{eq:mixed}, $d\mid v$ and
+$m=v+c$. Combining \eqref{eq:split} and \eqref{eq:larger} and then
+applying \eqref{eq:shift} gives
+\[
+ |S(A)|\ge 2v+M(d,c)-2\ge M(2h,m)-2 .
+\]
+This completes the finite induction.
+
+\section{Arbitrary abelian groups}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\Gamma$ be the subgroup generated by $A$. We have
+$\mu_G(m)\le\mu_\Gamma(m)$, since every competitor in $\Gamma$
+is available in $G$. If $\Gamma$ is finite we are done. Otherwise,
+by the structure theorem, $\Gamma\cong T\times\Z^s$ with $T$ finite
+and $s\ge1$.
+
+Choose a prime $p$ larger than $2m$, $|T|$ and all absolute
+free-coordinate differences between two points of $A$ or between
+two points of $A+A$. Reduction of the free coordinates modulo $p$
+gives a homomorphism
+\[
+             \pi:\Gamma\longrightarrow T\times C_p^s
+\]
+injective on $A$ and on $A+A$. Thus $|\pi(A)|=m$,
+$S(\pi(A))=\pi(S(A))$ and $|S(\pi(A))|=|S(A)|$.
+
+Put $N=|T|p^s$. In \eqref{eq:formula} every divisor of $N$ divisible
+by $p$ costs at least $p>2m-1$, so every minimizing divisor $d$
+divides $|T|$. Take a subgroup of $T$ of order $d$. In $\Gamma$
+use $\ceil{m/d}$ consecutive translates of this subgroup along one
+free generator and take any $m$ points of their union. The ordinary
+sums lie in at most $2\ceil{m/d}-1$ such translates. This gives
+$\mu_\Gamma(m)\le M(N,m)$. Applying the finite theorem in the
+quotient, we obtain
+\[
+ |S(A)|=|S(\pi(A))|\ge M(N,m)-2
+               \ge \mu_\Gamma(m)-2\ge\mu_G(m)-2 . \qedhere
+\]
+\end{proof}
+
+\section*{Scope of the finite checks}
+
+The accompanying standard-library program \texttt{verify.py} performs
+finite sanity checks and searches for counterexamples. It enumerates
+all nonempty subsets of representatives of the abelian group types
+through order $14$, reconstructs sums in prime fibres for groups of
+orders $2$ through $12$, and tests the level estimates and the
+index-two argument on bounded families. It also checks the examples
+in the introduction. The proof is entirely combinatorial and
+algebraic. No step depends on a computational result.
+
+\section*{Acknowledgments and Author Contributions}
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.4em}
+
+\bibitem{ANR}
+N.~Alon, M.~B.~Nathanson and I.~Z.~Ruzsa,
+\href{https://doi.org/10.1080/00029890.1995.11990565}{Adding distinct
+congruence classes modulo a prime},
+\emph{Amer. Math. Monthly} \textbf{102} (1995), 250--255.
+
+\bibitem{BajnokCyclic}
+B.~Bajnok,
+\href{https://doi.org/10.1007/s10474-015-0546-1}{On the minimum size
+of restricted sumsets in cyclic groups},
+\emph{Acta Math. Hungar.} \textbf{148} (2016), 228--256.
+\href{https://arxiv.org/abs/1305.2141v2}{2013 version}, Conjectures~9 and~11.
+
+\bibitem{BajnokOpen}
+B.~Bajnok,
+\href{https://doi.org/10.1007/978-3-319-68032-3_2}{Open problems about
+sumsets in finite abelian groups: minimum sizes and critical numbers},
+in \emph{Combinatorial and Additive Number Theory II},
+Springer Proc. Math. Stat. \textbf{220}, Springer, Cham, 2017,
+pp.~9--23. Online publication, 2018.
+
+\bibitem{BajnokWalk}
+B.~Bajnok,
+\href{https://doi.org/10.1007/978-3-031-62166-6_2}{A walk through some
+newer parts of additive combinatorics},
+in \emph{Combinatorics, Graph Theory and Computing},
+Springer Proc. Math. Stat. \textbf{462}, Springer, Cham, 2024,
+pp.~17--33. \href{https://arxiv.org/abs/2211.01893v1}{2022 version},
+Theorem~8 and Problem~9.
+
+\bibitem{DiasHamidoune}
+J.~A.~Dias da Silva and Y.~O.~Hamidoune,
+\href{https://doi.org/10.1112/blms/26.2.140}{Cyclic spaces for
+Grassmann derivatives and additive theory},
+\emph{Bull. London Math. Soc.} \textbf{26} (1994), 140--146.
+
+\bibitem{DummitFoote}
+D.~S.~Dummit and R.~M.~Foote,
+\emph{Abstract Algebra}, 3rd ed., Wiley, Hoboken, NJ, 2004.
+
+\bibitem{EKP}
+S.~Eliahou, M.~Kervaire and A.~Plagne,
+\href{https://doi.org/10.1016/S0022-314X(03)00060-X}{Optimally small
+sumsets in finite abelian groups},
+\emph{J. Number Theory} \textbf{101} (2003), 338--348.
+
+\bibitem{Karolyi}
+Gy.~K\'arolyi,
+\href{https://doi.org/10.1007/BF02787556}{The Erd\H{o}s--Heilbronn
+problem in Abelian groups},
+\emph{Israel J. Math.} \textbf{139} (2004), 349--359.
+
+\bibitem{Kneser53}
+M.~Kneser,
+\href{https://doi.org/10.1007/BF01174162}{Absch\"atzung der
+asymptotischen Dichte von Summenmengen},
+\emph{Math. Z.} \textbf{58} (1953), 459--484.
+
+\bibitem{Kneser56}
+M.~Kneser,
+\href{https://doi.org/10.1007/BF01186598}{Summenmengen in
+lokalkompakten abelschen Gruppen},
+\emph{Math. Z.} \textbf{66} (1956), 88--110.
+
+\bibitem{Lev}
+V.~F.~Lev,
+\href{https://doi.org/10.1112/S0024610700008863}{Restricted set
+addition in groups I: The classical setting},
+\emph{J. London Math. Soc.} (2) \textbf{62} (2000), 27--40.
+
+\bibitem{PlagneI}
+A.~Plagne, Optimally small sumsets in groups, I. The supersmall
+sumset property, the $\mu_G^{(k)}$ and the $\nu_G^{(k)}$ functions,
+\emph{Unif. Distrib. Theory} \textbf{1} (2006), no.~1, 27--44.
+
+\bibitem{PlagneII}
+A.~Plagne, Optimally small sumsets in groups, II. The hypersmall
+sumset property and restricted addition,
+\emph{Unif. Distrib. Theory} \textbf{1} (2006), no.~1, 111--124.
+
+\end{thebibliography}
+\end{document}

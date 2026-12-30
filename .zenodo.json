@@ -1,0 +1,27 @@
+{
+  "title": "Plagne's Restricted Self-Sum Conjecture for All Abelian Groups",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "Let A be a finite nonempty subset of an abelian group G, and let \u03bc_G(m) be the minimum of |C+C| over all m-element subsets of G. We prove that the sums of two distinct elements of A take at least \u03bc_G(|A|) \u2212 2 values, as conjectured by Plagne. The constant two is sharp. In finite groups of odd order we count the output levels of a weighted sum in a quotient by a subgroup of prime order. A reflection argument reduces the last estimate to a single coset. In even order the stabilizer of a sum across two cosets of an index-two subgroup controls both parts of the count. A finite quotient argument gives the result for arbitrary abelian groups.",
+  "keywords": [
+    "additive combinatorics",
+    "restricted sumsets",
+    "abelian groups",
+    "Plagne's conjecture",
+    "Kneser's theorem"
+  ]
+}
