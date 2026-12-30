@@ -24,7 +24,7 @@
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 
 \title{Plagne's Restricted Self-Sum Conjecture\\for All Abelian Groups}
-\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
   \and Peiwei Wu}
 \date{December 30, 2026}
 
@@ -32,17 +32,21 @@
 \maketitle
 
 \begin{abstract}
-Let $A$ be a finite nonempty subset of an abelian group $G$, and let
-$\mu_G(m)$ be the minimum of $|C+C|$ over all $m$-element subsets of $G$.
-We give an independent proof of Plagne's conjecture that the sums of two
-distinct elements of $A$ take at least $\mu_G(|A|)-2$ values. The
-constant two is sharp.
-In finite groups of odd order we count the output levels of a weighted
-sum in a quotient by a subgroup of prime order. A reflection argument
-reduces the last estimate to a single coset. In even order the
-stabilizer of a sum across two cosets of an index-two subgroup controls
-both parts of the count. A finite quotient argument gives the result
-for arbitrary abelian groups.
+For every finite nonempty subset $A$ of an abelian group $G$, the sums
+of two distinct elements of $A$ take at least $\mu_G(|A|)-2$ values,
+where $\mu_G(m)$ is the least size of $C+C$ over $m$-element subsets
+of $G$. The constant two is sharp. We prove this self-sum form of
+Plagne's conjecture by counting levels of a weighted sum on a quotient.
+The same comparison holds on every finite abelian group for
+nonnegative integer weights of positive total mass with common cap
+$p\ge3$. We determine the ordinary weighted
+minimum explicitly. In the even-order step the period of a mixed sum leaves
+at most two levels to count separately. In a finite abelian group of
+order $n$ we also determine the least number of sums $x+y$ with
+$x\in X$, $y\in Y$ and $x\ne y$ for all prescribed positive sizes
+$r,s$ with $r+s\ge n$. At equality the restricted minimum is
+strictly smaller than the ordinary minimum precisely when
+$\gcd(r,s)$ divides the number of elements killed by two.
 \end{abstract}
 
 \section{Introduction}
@@ -62,7 +66,7 @@ where both minima range over subsets of $G$. They exist even in an
 infinite group, since the families of possible cardinalities are
 nonempty sets of nonnegative integers.
 
-\begin{theorem}[Plagne's conjecture]\label{thm:main}
+\begin{theorem}[Plagne's self-sum bound]\label{thm:main}
 For every abelian group $G$ and every finite nonempty set $A\subseteq G$
 of cardinality $m$,
 \[
@@ -79,14 +83,35 @@ Minimize the theorem over $A$. For the upper bound take an ordinary
 minimizer $C$ and use $S(C)\subseteq C+C$.
 \end{proof}
 
-The lower bound in Corollary~\ref{cor:min} is the comparison proposed
-by Plagne \cite{PlagneII} and recorded by Bajnok
-\cite[Conjecture~11 in the 2013 version]{BajnokCyclic}. It implies
-Theorem~\ref{thm:main} by the definition of the restricted minimum.
-Bajnok's 2018 discussion \cite{BajnokOpen} places this question alongside
-the related bounds of Lev \cite{Lev}. For the prime case and extensions
-of the Erd\H{o}s--Heilbronn problem see Dias da Silva and Hamidoune
-\cite{DiasHamidoune} and K\'arolyi \cite{Karolyi}.
+Plagne \cite[Conjecture~6]{PlagneII} asked about two sets of
+prescribed sizes. Specializing his proposed lower bound to two copies
+of the same set gives the question recorded by Bajnok
+\cite[Conjecture~11]{BajnokCyclic} and discussed in \cite{BajnokOpen}.
+We use the numbering in the cited preprints of Bajnok's papers.
+The ordinary minimum for two independently chosen $m$-sets agrees
+with $\mu_G(m)$, as explained below.
+Theorem~\ref{thm:main} concerns one set throughout. Even when the two
+sizes coincide, the two-set question allows different sets.
+
+For finite $G$ write $\xi_G(r,s)$ for the minimum of
+$|X\mathbin{\widehat{+}}Y|$ over $|X|=r$ and $|Y|=s$, with
+equal summands excluded. Plagne's Conjecture~6 asserts that this
+minimum is at most two below the ordinary two-set minimum.
+Write $G[2]=\{x\in G:2x=0\}$. We obtain an exact answer for two
+sets when their sizes sum to more than $n=|G|$ (Theorem~\ref{thm:pair}). At most two
+sums can then be missing. Whether two can be omitted depends on the
+odd divisors of $n$ and the number of solutions of $2x=0$.
+In particular, for $n<2m\le n+|G[2]|$ the restricted self-sum
+minimum is $n-1$ for $2$-groups and $n-2$ otherwise
+(Corollary~\ref{cor:dense}).
+
+At equality, when the sizes are $r$ and $n-r$, put $D=\gcd(n,r)$.
+The ordinary minimum is $n-D$. We determine exactly when restriction
+lowers it by zero, one or two (Theorem~\ref{thm:boundary}).
+For example, if $D$ has an odd prime factor, the minimum does
+not change. The key is to keep track of sums missed by several
+pairs at once. On passing to a subgroup, the individual sizes can
+acquire different common factors.
 
 Let $C_n=\Z/n\Z$. In $C_7$ the set $\{0,1,2\}$ gives the three
 restricted sums $1,2,3$, while $\mu_{C_7}(3)=5$ by
@@ -95,51 +120,114 @@ The set $\{0,1,3\}$ in the same group has three restricted sums and
 six ordinary sums. In particular, replacing $\mu_G(m)$ by $|A+A|$
 would give a false statement.
 
-\subsection*{Earlier work on finite groups}
+\subsection*{A comparison for columns}
 
-Two works posted before the December~30, 2026 release of this paper
-(v1.0.0) together give a route to Theorem~\ref{thm:main} for all finite
-abelian groups. In arXiv:2612.06900v1, posted on December~4, 2026,
-Yu-jie Wang \cite[(1.2) and Section~6]{Wang} proves the following
-bound for nonempty subsets $X,Y$ of a finite abelian group of odd
-order. Writing $r(z)=|X\cap(z-Y)|$ for the number of ordered
-representations of $z$, one has
-\[
- |\{x+y:x\in X,\ y\in Y,\ x\ne y\}|
- \ge |X|+|Y|-2-\min_{z\in X+Y}r(z).
-\]
+Suppose we know only how many elements of $A$ lie in each coset
+of a subgroup of prime order $p$. Two nonempty fibres of sizes $a,b$ in
+different cosets give at least $\min(p,a+b-1)$ sums. Within a nonempty
+fibre the corresponding bound is $\min(p,2a-3)$, or zero for a
+singleton. Contributions to the same coset may overlap. How much
+remains if we keep just the largest of these bounds in each coset?
 
-On December~23, 2026, \texttt{wispiANt} gave an index-two reduction
-in the repository \texttt{wispiANt/lean-proofs}, commit
-\texttt{5f9c7bc} \cite{WispiPlagne}. The package proves the comparison
-unconditionally for groups with cyclic odd part. Its general Lean theorem
-\texttt{plagne\_of\_wang} assumes the odd-order inequality with $r(z)$
-in place of the minimum for every $z\in X+Y$. Wang's bound supplies
-this hypothesis since $r(z)\ge\min_{u\in X+Y}r(u)$.
-If either set is empty, there is no $z$ to check.
+Let $Q$ be a finite abelian group of order $q$. Allow $p$ to be any
+positive integer. A profile $w$ consists of heights $0\le w_i\le p$
+in $\Z$, indexed by $i\in Q$, of total mass $m=\sum_i w_i>0$.
+For $k\in Q$ define
+\begin{equation}\label{eq:b}
+\begin{aligned}
+ o(k)&=\min\bigl(p,\max_{i+j=k}^{*}(w_i+w_j-1)\bigr),\\
+ b(k)&=\min\bigl(p,\max_{i+j=k}^{*}
+               (w_i+w_j-1-2\mathbf{1}_{i=j})\bigr).
+\end{aligned}
+\end{equation}
+The starred maximum includes zero and uses only pairs of positive
+heights. Write $O(w)=\sum_k o(k)$ and $B(w)=\sum_k b(k)$.
+The ordinary profile is the height function of the sum of the columns
+$\{i\}\times\{0,\ldots,w_i-1\}$ in $Q\times C_p$. The restricted
+profile need not count the actual restricted sums of these columns.
+For example, in $C_3\times C_3$ take $w=(2,1,1)$. Over zero the
+two distinct singleton columns give second coordinate $0$, and the
+first column gives $1$, whereas $b(0)=1$.
 
-As observed in \cite{WispiPlagne}, for $X=Y=A$ in odd order, any
-sum lost on restriction has only diagonal representations and hence
-exactly one, since doubling is injective. Wang's bound then gives
-$|S(A)|\ge 2m-3\ge\mu_G(m)-2$ by Proposition~\ref{prop:ordinary}.
-If no sum is lost, $|S(A)|=|A+A|\ge\mu_G(m)$. The index-two
-induction in \cite{WispiPlagne} completes the finite case.
+\begin{theorem}[Weighted comparison]\label{prop:weights}
+Let $Q$ be a finite abelian group of order $q$, $p$ a positive
+integer and $1\le m\le pq$. For the profiles of mass $m$ on $Q$,
+\begin{equation}\label{eq:cost}
+ \min_w O(w)=M_p(q,m):=
+ \min_{\substack{e\mid q\\ d\in\{e,pe\}}}
+ d\bigl(2\ceil{m/d}-1\bigr).
+\end{equation}
+For $p=1$ or $p\ge3$, every such profile satisfies
+\begin{equation}\label{eq:weighted}
+                       B(w)\ge M_p(q,m)-2 .
+\end{equation}
+\end{theorem}
 
-\subsection*{The cyclic prediction and its scope}
+When $p=1$ this is the finite self-sum bound. When $p$ is prime,
+the allowed $d$ are all divisors of $pq$. For a composite cap the
+restriction on $d$ can strengthen the bound. On a one-point group
+with $p=6$ and $m=3$, the ordinary column minimum is five and the
+restricted one is three, whereas $\mu_{C_6}(3)=3$.
+We treat $p=2$ separately in Section~\ref{sec:binary} using an
+odd-order theorem of Wang. Neither Theorem~\ref{thm:main} nor
+Theorem~\ref{prop:weights} uses that theorem.
+
+\subsection*{Earlier results and the proof}
+
+The finite conclusion of Theorem~\ref{thm:main} also follows by
+combining two earlier results. Wang \cite[Theorem~1.1]{Wang}
+proves for finite nonempty subsets $X,Y$ of an abelian group that
+\begin{equation}\label{eq:wang}
+ |X\mathbin{\widehat{+}}Y|\ge |X|+|Y|-2-
+                \min_{z\in X+Y}|X\cap(z-Y)| ,
+\end{equation}
+where the hat excludes equal summands. This proves a conjecture
+of Lev and implies the bound in \cite[Conjecture~2]{Lev}.
+For finite groups of odd order, Wang's Proposition~6.1 suffices.
+If $X=Y=A$ and restriction loses a sum, that sum has exactly one
+ordered representation because doubling is injective. This gives
+$|S(A)|\ge2m-3$. If nothing is lost, the ordinary minimum suffices.
+
+The index-two reduction of \texttt{wispiANt} \cite{WispiPlagne}
+extends this argument to all finite abelian groups. Its general
+Lean statement assumes \eqref{eq:wang} in odd order with the count
+at each $z\in X+Y$ in place of the minimum, which follows at once
+from \eqref{eq:wang}. The same work proves the comparison without
+this hypothesis for groups with cyclic odd part. The quantification
+over $z$ is vacuous if an input is empty. The passage from
+finite to arbitrary groups is elementary (Section~\ref{sec:infinite}).
+
+Our argument for Theorems~\ref{thm:main} and~\ref{prop:weights} uses Kneser's addition
+theorem and the structure theorem for finitely generated abelian
+groups. In odd order we compare input and output level sets.
+Above the second level a fibre reaches its own level even after
+the diagonal penalty. If the resulting count falls short, reflection
+at an output of minimum height leaves at most one coset on which
+to repeat the argument. The first two levels require a different
+count. Two centres of losses at level two in the same coset
+give back a sum at level three.
+
+For even $q$ we also split at index two. The mixed sum has no
+diagonal penalty, and its period tells us how to count the larger
+part. A period may include whole columns or act only on their indices.
+In the latter case the last two levels can belong to the same column.
+A count of the roots of missing sums handles this case.
+
+\subsection*{A sharp example in a cyclic group}
 
 A stronger conjecture for cyclic groups predicts the exact restricted
-minimum \cite[Conjecture~9 in the 2013 version]{BajnokCyclic}.
-Bajnok's survey \cite[Theorem~8 and Problem~9 in the 2022 version]{BajnokWalk}
+minimum \cite[Conjecture~9]{BajnokCyclic}.
+Bajnok's survey \cite[Theorem~8 and Problem~9]{BajnokWalk}
 distinguishes the upper bound from the question of equality. For
 $3\le m\le n$ the predicted value is $\min\{\mu_{C_n}(m),2m-4\}$
 if $n,m$ are both even, or if $2m-2$ divides $n$ and $m-1$ is not
 a power of two. In all other cases it is $\min\{\mu_{C_n}(m),2m-3\}$.
 
-Ali Romman \cite{Romman} disproved this prediction on November~28,
-2026, by exhibiting a $19$-element set in $C_{444}$ with $34$
-restricted sums. His note left the exact minimum open. On
-December~17, 2026, \texttt{wispiANt} \cite{WispiCyclic} gave a
-cyclic formula yielding $\widehat{\mu}_{C_{444}}(19)=34$.
+Romman \cite{Romman} disproved this prediction with $19$ elements
+of $C_{444}$ giving $34$ restricted sums. The corrected cyclic
+formula of \texttt{wispiANt} \cite{WispiCyclic} uses $2m-4$ precisely
+when $2m-2$ is an odd multiple of an even divisor of $n$ that is
+either two or has an odd prime factor. Here $12$ is such a divisor.
 
 To illustrate Theorem~\ref{thm:main}, we recall Romman's construction
 for $(n,m)=(444,19)$. It uses the subgroup $H=37C_{444}$ and
@@ -164,42 +252,9 @@ divisors cost at least $37$. Since $19$ is odd and $36\nmid444$,
 Thus Romman's set attains the lower bound in Theorem~\ref{thm:main},
 recovering the exact value in \cite{WispiCyclic}.
 
-Questions about the exact order of an additive basis ask how many
-summands suffice to cover a group or all sufficiently large integers.
-Throughout this paper the number of summands is fixed at two, the
-summands must be distinct in $S(A)$, and the quantity to minimize is
-the number of values obtained.
-
-\subsection*{Our proof}
-
-We give an independent, completely self-contained proof using only
-Kneser's classical addition theorem and the structure theorem for
-finitely generated abelian groups. No step depends on an unrefereed
-2026 preprint.
-
-After the preliminaries in Section~\ref{sec:ordinary}, we proceed by
-strong induction on the group order. In odd order we choose a subgroup
-of prime order and weight each coset by the size of its intersection
-with $A$. We count the input and output levels to prove a bound for
-all such weight profiles (Section~\ref{sec:weighted}). At each level
-from the third onwards, Kneser's theorem controls the sum of the
-support with the set of indices reaching that level. If the estimates
-leave a deficit, reflection at a sum of minimum height determines
-which cosets can still contribute (Section~\ref{sec:reflection}).
-Section~\ref{sec:low} accounts for the two lowest levels.
-
-In even order, as in \cite{WispiPlagne}, we split at index two and
-use the period of the mixed sum. After counting the mixed sums, we
-use only restricted sums from the larger part. A joint estimate for
-two dense fibres completes the argument (Section~\ref{sec:even}).
-Finally we pass directly to all infinite abelian groups by choosing
-a finite quotient of the subgroup generated by $A$ that preserves
-the relevant sums.
-
 \section{Ordinary sums and prime-order estimates}\label{sec:ordinary}
 
-The only external theorems needed in the proof are Kneser's addition
-theorem and the structure theorem for finitely generated abelian groups
+We use the structure theorem for finitely generated abelian groups
 \cite[Section~5.2]{DummitFoote}. In particular a finite abelian group
 has a subgroup of each order dividing its order. Indeed, in a product
 of cyclic prime-power groups one can distribute the desired prime
@@ -255,19 +310,11 @@ in the inverse image. Their sums occupy at most $2j-1$ cosets of
 size $d$. Minimizing over $d$ proves the formula.
 \end{proof}
 
-We use monotonicity of $M(n,m)$ in $m$ and two consequences of
-\eqref{eq:formula}. If $e\mid n$, $a$ is a nonnegative multiple of
-$e$, $1\le v\le e$ and $m\le a+v$, then
-\begin{equation}\label{eq:shift}
-                    M(n,m)\le 2a+M(e,v).
-\end{equation}
-Indeed, a minimizing divisor of $e$ also divides $a$. If $e\mid n$,
-$1\le x\le n/e$ and $m\le ex$, then
-\begin{equation}\label{eq:scale}
-                    M(n,m)\le eM(n/e,x).
-\end{equation}
-Here we multiply a minimizing divisor of $n/e$ by $e$.
-Also $M(n,x)\le M(h,x)$ when $h\mid n$ and $x\le h$.
+The same stabilizer argument gives this lower bound for the sum of
+two possibly different $m$-sets. For the prime-order estimates we
+recall the results of Dias da Silva and Hamidoune \cite{DiasHamidoune}
+and Alon, Nathanson and Ruzsa \cite{ANR}. For the least-prime-divisor
+extension see K\'arolyi \cite{Karolyi}.
 
 \begin{lemma}[Prime fibres]\label{lem:prime}
 For nonempty subsets $B,C$ of the field $\Fp$ of prime order $p$,
@@ -317,33 +364,72 @@ small, so its contribution to the grid sum is zero. This proves the
 identity and contradicts the vanishing on $B\times B'$.
 \end{proof}
 
-\section{A weighted assertion in odd order}\label{sec:weighted}
+\section{Columns and their periods}\label{sec:weighted}
 
-For a finite abelian group of order $n$ the goal is $|S(A)|\ge M(n,m)-2$.
-We prove this for all finite abelian groups by strong induction on $n$.
-At each odd $n>1$ we prove the following weighted assertion first,
-retaining it as part of the induction. The unweighted case $n=1$
-is immediate.
+For a profile $w$ on $Q$, let $A(w)\subseteq Q\times C_p$ be the
+union of its columns. The sum of any two such sets is again a union
+of initial intervals in the columns. We call the points of a column
+of height $l$ its levels $1,\ldots,l$, numbered from the bottom.
 
-Let $p$ be an odd prime and let $Q$ be an abelian group of odd order
-$q$, with $pq=n$. For a nonzero function $w:Q\to\{0,1,\ldots,p\}$
-write $w_i=w(i)$ and $m=\sum_{i\in Q}w_i$. At an output $k\in Q$ set
-\begin{equation}\label{eq:b}
- b(k)=\min\left(p,\ \max\left(\{0\}\cup
-    \{w_i+w_j-1-2\mathbf{1}_{i=j}:i+j=k,\ w_iw_j>0\}\right)\right).
+\begin{lemma}[Periods of columns]\label{lem:period}
+Let $D$ be the stabilizer of a nonempty sum $A(w)+A(w')$.
+There is a subgroup $K\le Q$ such that either $D=K\times C_p$ or
+$D=K\times\{0\}$. In the first case adding $D$ to $A(w)$ fills
+all columns in every occupied $K$-coset. In the second it replaces
+the heights in each $K$-coset by their maximum.
+\end{lemma}
+\begin{proof}
+If all nonempty output columns are full, the vertical group is a
+period. Otherwise every period translates a nonempty proper initial
+interval to an initial interval of the same length. Its vertical
+component is zero, since the initial point is characterized by its
+predecessor lying outside the interval. This proves both assertions.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:cost}]
+Apply Lemma~\ref{lem:period} and Kneser's theorem to $A(w)+A(w)$.
+Its period has an allowed order $d$ and $|A(w)+D|\ge d\ceil{m/d}$.
+
+For the converse fix $K\le Q$ of order $e\mid q$. We can always
+decrease some heights to reach the desired mass without increasing
+$O(w)$. For $d=pe$, put full columns on the preimage of a
+$\ceil{m/d}$-set in $Q/K$ with at most $2\ceil{m/d}-1$ sums, as
+constructed in Proposition~\ref{prop:ordinary}. For $d=e$, write
+$\ceil{m/e}=t|Q/K|+s$, with $1\le s\le|Q/K|$. In $Q/K$ give
+every index height $t$ and raise the height by one on an $s$-set
+$R$ with at most $2s-1$ sums. The output height is at most $2t$
+off $R+R$ and at most $2t+1$ everywhere. Pulling these heights
+back to $Q$ gives the required bound $e(2\ceil{m/e}-1)$.
+\end{proof}
+
+We use $M_1(q,m)=M(q,m)$ and monotonicity in $m$. If $e\mid q$ and
+$d\in\{e,pe\}$, put $J_d(v)=M(e,v)$ when $d=e$ and
+$J_d(v)=M_p(e,v)$ when $d=pe$. We specify the type of $d$
+when using this notation. If $d\mid a$, $a\ge0$, $1\le v\le d$ and
+$m\le a+v$, then
+\begin{equation}\label{eq:shift}
+                         M_p(q,m)\le 2a+J_d(v).
 \end{equation}
-Thus distinct indices give height $w_i+w_j-1$ and a repeated index
-gives height $2w_i-3$, with all heights confined to $[0,p]$.
-
-\begin{proposition}[Weighted bound]\label{prop:weights}
-For every such $p,Q,w$ one has
-\begin{equation}\label{eq:weighted}
-                         \sum_{k\in Q} b(k)\ge M(pq,m)-2.
+Indeed every divisor used on the right divides $a$ and is allowed
+on the left. We also use, for $e\mid q$ and $m\le ex$,
+\begin{equation}\label{eq:scale}
+                 M_p(q,m)\le eM_p(q/e,x)\qquad(1\le x\le pq/e).
 \end{equation}
-\end{proposition}
+This follows by multiplying the chosen divisor by $e$. Likewise
+$M_p(q,m)\le peM(q/e,x)$ if $m\le pex$ and $1\le x\le q/e$.
 
-To see the implication for groups of order $n$, take a subgroup $P$
-of prime order $p$ in $G$, put $Q=G/P$, and choose representatives
+\subsection{The induction}
+
+We prove \eqref{eq:weighted} by strong induction on $n=pq$, for
+$p=1$ and $p\ge3$. The case $n=1$ is immediate. For each $n$ we
+first treat $p\ge3$. When $q$ is odd we use the level argument
+below through Section~\ref{sec:low}. For even $q$ the argument of
+Section~\ref{sec:even} works also for $p=1$. This leaves $p=1$
+with $n>1$ odd, which follows from the prime case at the same $n$.
+
+Indeed, for odd $n>1$ take a subgroup $P$
+of prime order $p$ in an abelian group $G$ of order $n$. For a
+nonempty set $A\subseteq G$, put $Q=G/P$ and choose representatives
 $s(i)$ of its cosets. Identify $P$ with the additive group of $\Fp$
 and write $A\cap(s(i)+P)=s(i)+A_i$, where $w_i=|A_i|$.
 For $i+j=k$ the contribution in the output coset, after subtracting
@@ -358,11 +444,9 @@ Only the largest individual lower bound in a coset enters
 In particular, we need no splitting of the extension $G$ of $Q$ by $P$.
 \end{remark}
 
-\subsection{Input and output levels}
+\subsection{Input and output levels for odd $q$}
 
-We now prove Proposition~\ref{prop:weights} under the induction
-hypotheses at all smaller orders. The argument continues through
-Section~\ref{sec:low}. In $Q$ and all its quotients, doubling is
+Fix $p\ge3$ and odd $q$. In $Q$ and all its quotients, doubling is
 bijective. Thus the involution $i\mapsto k-i$ has exactly one fixed
 point in each such group for any given $k$ there.
 
@@ -376,15 +460,13 @@ Write $r=\max_i w_i$, $X=X_1$, $x=|X|$, $U=X+X$, $u=|U|$, and set
  L=\min_{k\in U}b(k),\qquad t=2x-u,\qquad
  E=2m-\sum_k b(k)=2\sum_{j=1}^p x_j-\sum_{j=1}^p f_j .
 \]
-We argue by contradiction. If \eqref{eq:weighted} fails, the divisor
-$1$ gives
+Suppose \eqref{eq:weighted} fails. The divisor $1$ gives
 \begin{equation}\label{eq:failure}
-             \sum_k b(k)\le M(n,m)-3\le 2m-4,\qquad E\ge4 .
+                B(w)\le M_p(q,m)-3\le 2m-4,\qquad E\ge4 .
 \end{equation}
-If $r=1$, the sum of the heights is $|S(X)|$ and the induction
-hypothesis in $Q$ suffices, since $M(n,x)\le M(q,x)$. If $L=p$,
-then $\sum_k b(k)=pu\ge pM(q,x)\ge M(n,m)$ by \eqref{eq:scale}.
-Hence $r\ge2$ and $L<p$.
+If $r=1$, then $B(w)=|S(X)|$ and induction in $Q$ suffices, since
+$M_p(q,x)\le M(q,x)$. If $L=p$, then
+$B(w)=pu\ge pM(q,x)\ge M_p(q,m)$. Hence $r\ge2$ and $L<p$.
 
 \begin{lemma}[Cosets at a level]\label{lem:level}
 For $\varnothing\ne Y\subseteq X$ put $V=X+Y$, $D=\stab(V)$ and
@@ -454,15 +536,16 @@ If $\ell=1$, translate $Y$ into $D$. Induction there gives
 $|S(Y)|\ge M(d,y)-2$, as translation preserves the count. Since
 $v\ge x$ and $d\mid v$, \eqref{eq:shift} gives
 \[
- \sum_k b(k)\ge2v+M(d,y)-2\ge M(n,x+y)-2.
+ \sum_k b(k)\ge2v+M(d,y)-2\ge M_p(q,x+y)-2.
 \]
 This rules out $r=2$. In the rest of the odd-order argument $r\ge3$.
 
 \section{Reflection and the highest input level}\label{sec:reflection}
 
-We first isolate a way of completing the induction when the maximum
-weight is $p$. We then show how a minimum height $L\ge2$ leads either
-to this situation or to a direct estimate.
+Assume $q$ odd, $p\ge3$, $r\ge3$ and $L<p$ as above. At a
+minimum output the heights of two positive inputs paired by
+reflection add up to at most $L+1$, with a possible extra two at
+the fixed point. We use this first on cosets, then on individual indices.
 
 \subsection{A single coset left to count}
 
@@ -496,7 +579,7 @@ self-paired coset, since $Q/D$ has odd order.
 If $c$ is even, there is no fixed coset among the $c$. Hence
 $m\le(\ell+c/2)pd$. The divisor $pd$ gives
 \[
- M(n,m)\le(2\ell+c-1)pd\le p|V_r|.
+ M_p(q,m)\le(2\ell+c-1)pd\le p|V_r|.
 \]
 If $c$ is odd, let $W$ be the unique fixed coset and put
 \[
@@ -510,7 +593,7 @@ are bounded above by the original heights there. Since $V_r$ is
 nonempty and proper in $U$, $D$ is proper in $Q$. The weighted
 induction hypothesis at order $pd<n$ and \eqref{eq:shift} now give
 \[
- \sum_k b(k)\ge 2a+M(pd,v)-2\ge M(n,m)-2. \qedhere
+ \sum_k b(k)\ge 2a+M_p(d,v)-2\ge M_p(q,m)-2. \qedhere
 \]
 \end{proof}
 
@@ -579,6 +662,25 @@ Lemma~\ref{lem:top} settles this case.
 
 \subsection{Minimum height at least the maximum weight}
 
+At the last available level we will need the following obstruction.
+It will also explain why two sufficiently large sets cannot miss
+three sums in Section~\ref{sec:pair}.
+
+\begin{lemma}[Three reflections]\label{lem:three}
+Let $W$ be a coset of a finite subgroup of odd order and
+$f:W\to\mathbb R$. At most two $a\in W$ can satisfy
+\[
+               f(a)=1,\qquad f(2a-i)=-f(i)\quad(i\in W,\ i\ne a).
+\]
+\end{lemma}
+\begin{proof}
+Write $R_a(i)=2a-i$. If $a,b,c$ are three distinct such centres,
+then $R_c R_b R_a=R_a R_b R_c$. Starting at $a$, the first
+composition gives successive values $1,-1,1$ of $f$, since a point
+of value $-1$ cannot be a centre. The second gives $-1,1,-1$,
+since $R_b R_c(a)=a+2(b-c)\ne a$. This is impossible.
+\end{proof}
+
 It remains in this section to consider $L\ge r$. Let $H=\stab(U)$,
 $h=|H|$, $|X+H|=Kh$, and $a=Kh-x$. Since $u<2x\le2Kh$, Kneser's
 theorem and divisibility by $h$ give
@@ -615,18 +717,27 @@ $W$ and $U=W+W$ is a single $H$-coset.
 
 \paragraph{Odd minimum height.}
 If $m\le (L+1)h/2$, the divisor $h$ gives
-$M(n,m)\le Lh\le\sum_k b(k)$. Otherwise \eqref{eq:mass} forces
+$M_p(q,m)\le Lh\le\sum_k b(k)$. Otherwise \eqref{eq:mass} forces
 $m=(L+1)h/2+1$. For \emph{each} output of minimum height the
 reflection estimate \eqref{eq:mass} is now an equality. Thus its
-fixed input has weight $(L+3)/2$. The $s$ outputs of minimum height
-give $s$ distinct such inputs. Their distinct-pair sums give at
-least $s-1$ outputs of height at least $L+2$, as $p,L$ are both
-odd and $p>L$. The $h-s$ outputs above the minimum already have
-height at least $L+1$. Hence
+fixed input has weight $(L+3)/2$. Let $s$ be the number of minimum outputs.
+If $p\ge L+2$, their $s$ distinct fixed inputs yield at least $s-1$
+outputs of height at least $L+2$ by fixing one and adding the others.
+Thus
 \[
- \sum_k b(k)\ge Lh+(h-s)+(s-1)=(L+1)h-1=2m-3 ,
+ B(w)\ge Lh+(h-s)+(s-1)=(L+1)h-1=2m-3 ,
 \]
 contradicting \eqref{eq:failure}.
+
+If $p=L+1$, the cap erases this extra level. Instead, at most two
+outputs can be minimal. Indeed, on $W$ put $f(i)=w_i-p/2$ and let
+$R_a(i)=2a-i$. For each centre $a$ of a minimum output $2a$,
+equality in \eqref{eq:mass} gives
+\[
+                 f(a)=1,\qquad f(R_a i)=-f(i)\quad(i\ne a).
+\]
+Lemma~\ref{lem:three} gives $s\le2$. The divisor
+$ph$ now gives $B(w)=ph-s\ge M_p(q,m)-2$.
 
 \paragraph{Even minimum height.}
 Write $L=2b$ and put $Z=\{i\in W:w_i\ge b+1\}$. A nonfixed
@@ -637,7 +748,7 @@ $Z$ is nonempty and $S(Z)\subseteq F_{L+1}$. Translate $Z$ into
 $H$ and apply the unweighted induction hypothesis there, valid since
 $h\le q<n$. By \eqref{eq:shift},
 \[
- \sum_k b(k)\ge 2bh+|S(Z)|\ge 2bh+M(h,|Z|)-2\ge M(n,m)-2 .
+ \sum_k b(k)\ge 2bh+|S(Z)|\ge 2bh+M(h,|Z|)-2\ge M_p(q,m)-2 .
 \]
 We have ruled out $L\ge2$.
 
@@ -745,127 +856,237 @@ the lower bound for $\delta_3$ and \eqref{eq:holes} now give
 \[
                          z-1\le\delta_3\le z-2,
 \]
-a contradiction. This proves Proposition~\ref{prop:weights} and
-completes the finite induction step for odd $n$.
+a contradiction. This proves \eqref{eq:weighted} for odd $q$ and $p\ge3$.
 
-\section{The induction step in even order}\label{sec:even}
+\section{The index-two step}\label{sec:even}
 
-Let $|G|=2h$. We assume the finite conclusion for all orders below
-$2h$. We will split $G$ into two cosets and use the period of the
-sum across them. The following estimate handles two additional
-cosets whose only representations in a quotient are diagonal.
+Let $q=2h$ and let $H$ be an abelian group of order $h$. Take profiles $u,w$
+on $H$ of masses $x\ge y>0$ and cap $p$. We will prove
+\begin{equation}\label{eq:split}
+             |A(u)+A(w)|+B(u)\ge M_p(2h,x+y)-2 .
+\end{equation}
+Here and throughout this section we assume \eqref{eq:weighted} at
+smaller orders $p'q'<2ph$ with caps $1$ and $p$. The argument
+also works for $p=2$ under these hypotheses.
 
-\begin{lemma}[Two dense fibres]\label{lem:dense}
-Let $D$ be an abelian group of order $d<2h$. Suppose $B_1,B_2\subseteq D$
-have sizes $m_1,m_2$ with $m_1+m_2\ge d+c$, where $1\le c\le d$.
-Then
+To see why this suffices, split the original group $Q$ at an
+index-two subgroup $H$. Translate the profile so that the larger
+part lies on $H$, and translate the other part back to $H$ to get
+$u,w$. Mixed pairs lie in the other output coset, and always have
+distinct indices. Their total height is precisely $|A(u)+A(w)|$.
+Inside $H$ it suffices to count $B(u)$. If the smaller part is empty,
+induction works since $M_p(2h,x)\le M_p(h,x)$.
+
+\subsection{Two estimates for the last two levels}
+
+The mixed period will leave at most two levels to fill. If they
+come from separate cosets, their inputs share a bound on the total
+number of holes. When they come from the same column, the two sets
+of inputs are nested.
+
+\begin{lemma}[Two dense profiles]\label{lem:dense}
+Let $K$ be abelian of order $e$, let $d=pe<2ph$, and let $u_1,u_2$ be
+profiles on $K$ of cap $p$ with masses $m_1,m_2$ satisfying
+$m_1+m_2\ge d+c$, $1\le c\le d$. Then
 \begin{equation}\label{eq:dense}
-              |S(B_1)|+|S(B_2)|\ge d+M(d,c)-2 .
+                  B(u_1)+B(u_2)\ge d+M_p(e,c)-2 .
 \end{equation}
 \end{lemma}
 \begin{proof}
-Both sizes are at least $c$. If one restricted sum is full, use
-induction and monotonicity on the other. Assume both miss a value
-and order the sizes so that $m_1\ge m_2$. Since $m_1>d/2$,
-$B_1+B_1=D$ by intersecting $B_1$ with each reflection $k-B_1$.
-In fact $M(d,m_1)=d$ by the same argument for every set of this size.
+Each mass is at least $c$. If one output has total height $d$, use
+induction on the other. Otherwise, for each profile choose a column
+$k$ of height less than $p$ in its restricted output. Under
+$i\mapsto k-i$ the two heights of a nonfixed pair sum to at most $p$.
+At a fixed index twice the height is at most $p+2$, hence at most
+$p+1$ for odd $p$. Put $\tau=|K[2]|$, where $K[2]=\{i:2i=0\}$.
+There are at most $\tau$ fixed indices.
 
-If $2x=0$ for every $x\in D$, restriction removes only zero from
-each ordinary self-sum. Thus the two counts are at least $d-1$
-and $M(d,c)-1$, as required.
+If $p\le2$ and $K=K[2]$, only column zero can lose height relative
+to the ordinary sum and it loses at most one. Order the masses so
+that $m_1\ge m_2$. Since $m_1>d/2$, the ordinary sum of the first
+profile fills $K\times C_p$ by intersection with every reflection.
+The second ordinary sum has size at least $M_p(e,c)$, proving the
+claim in this case.
 
-Otherwise put $\tau=|\{x\in D:2x=0\}|$. This is the order of a
-proper subgroup, so $\tau\le d/2$ and $d\ge3$. For a value $k$
-missing from $S(B_i)$ every element of $B_i\cap(k-B_i)$ solves
-$2x=k$. There are at most $\tau$ solutions, so
+In all other cases, with $\lambda=1$ for odd $p$ and $2$ for even
+$p$, we have
 \[
- 2m_i-d\le\tau,\qquad m_i\le(d+\tau)/2\le3d/4,\qquad c\le\tau ,
+             2m_i\le d+\lambda\tau,\qquad
+             c\le\lambda\tau\le d/2 .
 \]
-where the last inequality follows by adding the two size bounds.
-If $m_2>d/2$, induction gives at least $2d-4$ sums in total.
-This suffices since $M(d,c)\le\tau\le d-2$, using the divisor $\tau$.
-If $m_2\le d/2$, then
-\[
-                 m_2\ge d+c-3d/4=c+d/4 .
-\]
-Consequently $c\le d/4$ and $m_2\ge2c$. Fixing one summand gives
-$|S(B_2)|\ge m_2-1\ge2c-1\ge M(d,c)$. The first set contributes
-at least $d-2$ by induction.
+For the last inequality use $\tau\le e/2$ when $K[2]\ne K$.
+Again take $m_1\ge m_2$. Induction gives $B(u_1)\ge d-2$ since
+$M_p(e,m_1)=d$. If $m_2\le d/2$, then
+$m_2\ge c+d/4$, which forces $c\le d/4$ and hence $m_2\ge2c$. Adding a fixed positive column to the other
+positive columns and to itself gives $B(u_2)\ge m_2-1$, since a
+column of height $a$ contributes at least $a-1$ to its own double.
+This suffices as $M_p(e,c)\le2c-1$.
+
+If $m_2>d/2$, induction gives $2d-4$ in total. This suffices for
+$c<d/2$ by the divisor one. At $c=d/2$ both masses equal $3d/4$.
+For even $e$ we may use the divisor $p(e/2)=d/2\le d-2$.
+For odd $e$, we have $\tau=1$ and $d/2\le2$, forcing $d=4$,
+$e=1$, $p=4$. Each single column then gives three sums, as needed.
 \end{proof}
 
-\subsection{The period of the mixed sum}
-
-Choose an index-two subgroup $H$ of $G$ and $g\notin H$. Translating
-$A$ if necessary, write
+\begin{lemma}[Two sets of large total size]\label{lem:nested}
+Let $K$ be an abelian group of order $d<2ph$, and suppose
+$X,Y\subseteq K$ and $|X|+|Y|\ge d+c$, $1\le c\le d$.
+Then
 \[
- A=B\cup(g+C),\qquad B,C\subseteq H,\qquad
- x=|B|\ge y=|C|,\qquad m=x+y .
+               |S(X\cap Y)|+|X\mathbin{\widehat{+}}Y|
+                        \ge d+M(d,c)-2 .
 \]
-If $y=0$, use induction in $H$ and $M(2h,x)\le M(h,x)$. Otherwise
-put $v=|B+C|$. The sums in $g+B+C$ use distinct inputs and lie
-outside $H$, while $S(B)$ lies in $H$. Hence
-\begin{equation}\label{eq:split}
-           |S(A)|\ge v+|S(B)|\ge v+M(h,x)-2 .
-\end{equation}
-When $v\ge M(h,x)$ this suffices by \eqref{eq:scale} with $e=2$
-and $m\le2x$. When $m-1\le v<M(h,x)$ we have $M(h,x)\ge m$,
-so \eqref{eq:split} gives $2m-3$, again sufficient.
+\end{lemma}
+\begin{proof}
+Put $Z=X\cap Y$, so $|Z|\ge c$.
+If the mixed restricted sum is full, use induction on $Z$. Otherwise let $s$ be the number of missing sums.
+For each missing $k$, the set $X\cap(k-Y)$ has at least $c$
+elements, all solving $2i=k$ and hence belonging to $Z$. Thus $Z$
+contains at least $c$ points in each of $s$ distinct cosets of
+$T=K[2]$. Translate both sets together so that the first coset is
+$T$. This translates both sumsets by the same double.
+The points of $Z$ in $T$ give at least $M(d,c)-1$ restricted sums
+in $T$, since restriction can remove only zero there. Add one of
+these points to a point of $Z$ in each other coset. The resulting
+$s-1$ sums lie in distinct cosets outside $T$. Adding $d-s$ proves
+the bound.
+\end{proof}
 
-Assume henceforth $v<M(h,x)$ and $v\le m-2$. Let
-$D=\stab(B+C)$ in $H$ and $d=|D|$. Suppose $B,C$ occupy $r,s$
-cosets of $D$, respectively, and write $x=rd-a$, $y=sd-b$.
-Kneser's theorem gives $v\ge(r+s-1)d$. The next multiple of $d$
-is at least $m$, so
+\subsection{The mixed period}
+
+Put $v=|A(u)+A(w)|$ and $m=x+y$. By induction $B(u)\ge M_p(h,x)-2$.
+If $v\ge M_p(h,x)$, use \eqref{eq:scale} with $m\le2x$.
+If $m-1\le v<M_p(h,x)$, then $M_p(h,x)\ge m$ and the left side
+of \eqref{eq:split} is at least $2m-3$. Thus assume
+\[
+                       v<M_p(h,x),\qquad v\le m-2.
+\]
+Let $D$ be the period of the mixed sum, of order $d$. Suppose $A(u)$
+and $A(w)$ meet $r$ and $s$ cosets of $D$, and write
+$x=rd-a$, $y=sd-b$. By Kneser $v\ge(r+s-1)d$ and the next
+multiple of $d$ is at least $m$. Hence
 \begin{equation}\label{eq:mixed}
- v=(r+s-1)d,\qquad m=v+c,\qquad c=d-a-b\ge2 .
+         v=(r+s-1)d,\qquad m=v+c,\qquad c=d-a-b\ge2.
 \end{equation}
-In particular $a+b\le d-2$.
 
-\subsection{Counting sums within the larger part}
-
-Let $P$ be the image of $B$ in $H/D$. As $x\le rd$,
-\eqref{eq:scale} gives
+By Lemma~\ref{lem:period}, with $K\le H$ of order $e$, the image
+of $A(u)$ modulo $D$ is a profile $P$ on $H/K$ of mass $r$.
+For $D=K\times C_p$ its cap is $1$ and it records the occupied
+cosets. For $D=K\times\{0\}$ its cap is $p$ and its entries are the
+maxima on the cosets. When $p=1$ take the first description.
+Write $p'$ for this new cap. By \eqref{eq:scale} and its variant,
 \[
-             dM(h/d,r)\ge M(h,x)>(r+s-1)d .
+              dM_{p'}(h/e,r)\ge M_p(h,x)>v .
 \]
-It follows from Proposition~\ref{prop:ordinary} and induction in
-$H/D$ that $|P+P|\ge r+s$ and $|S(P)|\ge r+s-2$. Each output of
-$S(P)$ supplies an entire $D$-coset in $S(B)$. Indeed the parts of
-$B$ in any two different occupied cosets have combined size at least
-$2d-a>d$, so one intersects every appropriate reflection of the
-other, and their inputs are necessarily distinct.
-
-We prove
+Thus $O(P)\ge r+s$ and $B(P)\ge r+s-2$ by induction for the latter.
+We show that
 \begin{equation}\label{eq:larger}
-                     |S(B)|\ge v+M(d,c)-2 .
+                         B(u)\ge v+J_d(c)-2,
 \end{equation}
-There are three possibilities.
-\begin{itemize}
-\item If $|S(P)|\ge r+s$, the full cosets already give $v+d$,
-and $M(d,c)\le d$.
-\item If $|S(P)|=r+s-1$, the full cosets give $v$. Choose an
-output of $(P+P)\setminus S(P)$. It comes from doubling an occupied
-coset whose part in $B$ has size at least $d-a\ge c$. Translate
-that part into $D$ and apply induction to obtain at least
-$M(d,c)-2$ additional sums.
-\item If $|S(P)|=r+s-2$, the full cosets give $v-d$. Choose two
-different outputs of $(P+P)\setminus S(P)$, and for each choose an
-input coset that doubles to it. These input cosets are different,
-so their parts in $B$ have combined size at least
-$2d-a\ge d+c$. Translate each part separately into $D$ and apply
-Lemma~\ref{lem:dense}. The two original output cosets are disjoint,
-so the counts in \eqref{eq:dense} add and give at least
-$d+M(d,c)-2$ more sums.
-\end{itemize}
-This proves \eqref{eq:larger}. By \eqref{eq:mixed}, $d\mid v$ and
-$m=v+c$. Combining \eqref{eq:split} and \eqref{eq:larger} and then
-applying \eqref{eq:shift} gives
-\[
- |S(A)|\ge 2v+M(d,c)-2\ge M(2h,m)-2 .
-\]
-This completes the finite induction.
+where $J_d(c)=M_p(e,c)$ for the first type and $M(e,c)$ for
+the second. Each level counted by $B(P)$ supplies $d$ positions.
+If $B(P)<r+s$, choose $r+s-B(P)$ further levels counted by
+$O(P)$ but absent from $B(P)$, taking the highest available levels
+in their columns. Only repeated indices can supply these levels.
+We need $J_d(c)-2$ additional positions for one chosen level, or
+$d+J_d(c)-2$ for two. With no chosen levels the bound follows
+from $J_d(c)\le d$.
 
-\section{Arbitrary abelian groups}
+\paragraph{Whole columns, $D=K\times C_p$.}
+Each sum of two different occupied cosets supplies all $d$ positions
+in its output coset. Indeed, the two parts of $A(u)$ have combined
+size at least $2d-a>d$. They therefore meet under every appropriate
+reflection, and the base indices are distinct. This accounts for
+$B(P)$. A chosen extra output comes from a doubled coset. Its profile
+on $K$ has mass at least $d-a\ge c$, so induction suffices for a
+single output. For two outputs the input cosets are distinct. Their
+masses sum to at least $2d-a\ge d+c$ and Lemma~\ref{lem:dense}
+applies. Translating the two profiles back translates their outputs
+into disjoint cosets.
+
+\paragraph{Periods on the indices, $D=K\times\{0\}$.}
+Here $d=e$. A position at a level of the quotient output means one
+of the $d$ indices in the corresponding $K$-coset reaching that level.
+The total deficit of $u$ from its coset maxima is $a\le d-2$.
+For two distinct cosets every output index has a representation
+using both maxima, since at most $a$ of the $d$ pairs are lost.
+
+Consider a single coset of maximum $l$ used twice. For any fixed
+output index in its double, reflection pairs the $d$ input indices.
+We may suppose $l\ge2$, since for $l=1$ there is
+no restricted level from the repeated coset. There is a nonfixed
+pair of combined deficit at most one or a fixed index attaining the
+maximum. Otherwise every
+nonfixed pair costs at least two and every fixed point at least one,
+giving $a\ge d$. In the first case the two positive heights sum to at
+least $2l-1$. In the second we repeat an index of height $l$.
+Both supply at least $\min(p,2l-3)$, as needed for $B(P)$.
+
+For an extra level in this output column, choose an input coset
+whose double attains the ordinary height $\min(p,2l-1)$. Translate
+the coset to $K$ and let $X$ be the set of indices at height $l$.
+Then $|X|\ge d-a\ge c$, and $S(X)$ supplies positions at the top
+level. Thus induction suffices for one extra level, and for two in
+different output columns we use Lemma~\ref{lem:dense} with cap one
+on the two sets of maxima. Their sizes sum to at least $2d-a$.
+
+If two levels come from the same column, the gap between its
+ordinary and restricted heights is exactly two, since \eqref{eq:b}
+allows a loss of at most two. The same maximizing coset therefore
+supplies both candidate levels and $l\ge2$. Let $Y$
+be the set of indices of height at least $l-1$ in the chosen input
+coset. Since a point outside $Y$ costs at least two holes,
+\[
+                (d-|X|)+(d-|Y|)\le a.
+\]
+The second level from the top receives every sum in
+$X\mathbin{\widehat{+}}Y$, since $l+(l-1)-1=2l-2$. The top level
+receives $S(X)$. Lemma~\ref{lem:nested} now gives the required total.
+An index appearing in both counts reaches both levels.
+
+This proves \eqref{eq:larger}. Since $d\mid v$ and $m=v+c$,
+\eqref{eq:shift} gives $v+B(u)\ge 2v+J_d(c)-2\ge M_p(2h,m)-2$,
+proving \eqref{eq:split}. This completes the induction for
+Theorem~\ref{prop:weights}.
+
+\subsection{The cap two and Wang's inequality}\label{sec:binary}
+
+At cap two the third output level is unavailable even when two
+distinct columns both have height two. We give a separate deduction
+from Wang's odd-order result. Only the following proposition uses this input.
+
+\begin{proposition}\label{prop:binary}
+Assuming \eqref{eq:wang} for finite abelian groups of odd order,
+\eqref{eq:weighted} holds also for $p=2$ and every finite $Q$.
+\end{proposition}
+\begin{proof}
+Induct on $q$. For even $q$ apply the preceding index-two step, using
+Theorem~\ref{prop:weights} for cap one. Let $q$ be odd, put
+$X=\{i:w_i>0\}$, $Y=\{i:w_i=2\}$ and $x=|X|$, $y=|Y|$, so $m=x+y$.
+If $Y$ is empty, use the unweighted result on $X$ and
+$M(2q,x)\le M(q,x)$. Otherwise the
+two levels are
+\[
+ F_1=S(X)\cup V,\qquad F_2=X\mathbin{\widehat{+}}Y,\qquad V=X+Y .
+\]
+If $F_2=V$, apply \eqref{eq:split} with cap one on $Q$ to $X,Y$.
+If $F_2\ne V$, a missing sum has just one representation in
+$X\times Y$. Lemma~\ref{lem:reps} and \eqref{eq:wang} give
+$|F_1|\ge |V|\ge m-1$ and $|F_2|\ge m-3$. This suffices for even
+$m$ by the divisor two in $M(2q,m)$.
+
+For odd $m$ we need only exclude simultaneous equality. Suppose then
+that $F_1=V$ has size $m-1$ and $|F_2|=m-3$. If $X+X=V$, then
+$|X+X|=m-1<2x$ since $x>y$. By Kneser its size is an odd multiple
+of its period order, which is odd, contradicting the parity of $m-1$.
+Otherwise $S(X)\ne X+X$ and \eqref{eq:wang} gives
+$|S(X)|\ge2x-3$. Hence $x-y\le2$, so $x-y=1$ by parity. Every
+distinct pair of $X$ now meets $Y$, giving $S(X)=F_2$ and
+$m-3\ge2x-3$, impossible.
+\end{proof}
+
+\section{Arbitrary abelian groups}\label{sec:infinite}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Let $\Gamma$ be the subgroup generated by $A$. We have
@@ -898,6 +1119,523 @@ quotient, we obtain
 \]
 \end{proof}
 
+\begin{remark}
+The ordinary comparison used in the introduction also follows
+in infinite groups. Given two $m$-sets, apply the same construction
+to the subgroup they generate, choosing the quotient injective on
+their union and their sum. The finite two-set lower bound of
+Section~\ref{sec:ordinary} and the lift of the minimizing divisor
+give at least $\mu_G(m)$ sums.
+\end{remark}
+
+\section{Two sets of large total size}\label{sec:pair}
+
+For $X,Y\subseteq G$ write $R(X,Y)=X\mathbin{\widehat{+}}Y$.
+When $|X|+|Y|>|G|$, ordinary addition fills $G$. In this range
+one can determine the restricted minimum for each pair of sizes.
+The same reflection identity that handled a truncated top level in
+Section~\ref{sec:reflection} rules out three missing sums.
+
+\begin{theorem}\label{thm:pair}
+Let $G$ be a finite abelian group of order $n$, let $t=|G[2]|$,
+and let $1\le r,s\le n$ with $c=r+s-n>0$. The minimum of
+$|R(X,Y)|$ over $|X|=r$, $|Y|=s$ is $n$ if $c>t$.
+For $1\le c\le t$ the minimum is $n-2$ if some odd divisor $d>1$
+of $n$ satisfies, with $l=(d+1)/2$,
+\begin{equation}\label{eq:criterionpair}
+       \min(r,s)\ge cl,\qquad
+       \bigl(c<t\quad\text{or}\quad d\mid (r-cl)\bigr) .
+\end{equation}
+Otherwise it is $n-1$.
+\end{theorem}
+
+At $c=t$ Guo \cite{Guo} proved the lower bound $n-2$ and
+classified the extremal pairs. See also \cite[Theorems~C and~D]{HLP}
+for this endpoint. The distinction in \eqref{eq:criterionpair}
+comes from the freedom to fill one more coset when $c<t$.
+
+\begin{proof}
+Every missing sum $k$ has at least $c$ representations in
+$X\times Y$, all diagonal. Thus $c\le t$. Conversely, when $c\le t$,
+choose $c$ points of $G[2]$ in $X$ and take for $Y$ these points
+together with the complement of $-X$. This omits zero.
+
+Suppose two sums are missing. Translate both sets by the negative
+of a root of the first sum to make the missing sums $0$ and $g\ne0$.
+Write $H=\langle g\rangle$, $d=|H|$. For each coset $I$ of $H$ put
+\[
+               c_I=|X\cap I|+|Y\cap(-I)|-d .
+\]
+The $c_I$ sum to $c$. If $c_I>0$, both $0$ and $g$ have diagonal
+representations in $I\times(-I)$. Thus $I=-I$ and $g$ is twice an element of $H$,
+so $d$ is odd. Each of the two reflections has only one fixed
+point in $I$, giving $c_I=1$.
+
+Here is the reflection argument for three missing sums. After the
+same translation let them be $0,g,g'$. Every pairwise difference
+has odd order by the preceding argument. Thus $H'=\langle g,g'\rangle$
+has odd order. Some $H'$-coset $I$ has positive excess as above,
+so $I=-I$ and its excess is one. Put
+$f(i)=\mathbf{1}_X(i)+\mathbf{1}_Y(i)-1$ on $I$. Then $\sum_I f=1$.
+For each of the three sums $k$, a nonfixed pair under $i\mapsto k-i$
+has combined value at most zero, since neither ordering can belong
+to $X\times Y$. The fixed point has value at most one. Equality
+is therefore forced throughout, contradicting
+Lemma~\ref{lem:three}.
+
+Return to $H=\langle g\rangle$. In each coset with $c_I=1$, the
+same function $f$ takes value one at the two fixed points and
+changes sign on every nonfixed pair. The product of the reflections
+is translation by $g$ in one order, so $|f|=1$ throughout the coset.
+Hence $X$ and $Y$ coincide there and each has $l$ points.
+There are exactly $t$ self-opposite cosets, each with a unique
+solution of $2i=0$. At least $c$ have positive excess. This proves
+the size condition. If $c=t$, every remaining coset has excess
+zero and is distinct from its negative. Both $-(X\cap I)$ and
+$g-(X\cap I)$ are then the complement of $Y$ in $-I$, by size
+and avoidance. Thus $X\cap I$ is empty or all of $I$, proving the
+congruence.
+
+Conversely let $d$ satisfy \eqref{eq:criterionpair}. We may replace
+$d$ by any prime divisor of $d$, since the size condition weakens
+and the congruence, when required, is equivalent to $d\mid 2r-c$.
+Choose $g$ of this prime order, using $d,l$ for the resulting
+parameters. On $c$ self-opposite cosets give both sets the points
+\[
+           a,\ a-g,\ \ldots,\ a-(l-1)g,\qquad 2a=0 ,
+\]
+where $a$ is the unique root of zero in the coset. Only equal
+summands can give $0$ or $g$. Each remaining coset $I$ can supply
+$d$ points in total, all to $X$ in $I$ or all to $Y$ in $-I$.
+If $c<t$, reserve one unused self-opposite coset. There, for any
+$0\le b\le d$, give $X$ the points $a-jg$ for $0\le j<b$ and
+$Y$ the points $a+jg$ for $b<j\le d$. These avoid both forbidden
+sums with unequal summands. The residual sizes $r-cl,s-cl$ are
+nonnegative and sum to $n-cd$. They can therefore be filled by
+whole cosets and, if needed, this single split coset. When $c=t$
+the congruence ensures that whole cosets suffice.
+\end{proof}
+
+\begin{remark}
+For a prescribed $g\ne0$, the same proof shows that $0$ and $g$
+can both be omitted precisely when $c\le t$, the order $d$ of $g$
+is odd and \eqref{eq:criterionpair} holds for this $d$. In the
+construction simply use $g$ itself without passing to a prime divisor.
+\end{remark}
+
+\begin{corollary}\label{cor:dense}
+For $n/2<m\le n$, the self-sum minimum $\widehat{\mu}_G(m)$ is
+$n$ if $2m>n+t$. For $n<2m\le n+t$ it is $n-1$ if $G$ is a
+$2$-group and $n-2$ otherwise.
+\end{corollary}
+\begin{proof}
+To omit zero take all roots of zero and one member of each remaining
+opposite pair, then pass to an $m$-subset. If $n$ has an odd prime
+divisor, use the two-sum construction above on all $t$ self-opposite
+cosets and take one whole coset from each remaining opposite pair
+for both sets. This gives one set of size $(n+t)/2$ omitting $0,g$.
+Again pass to an $m$-subset. The lower bounds follow from
+Theorem~\ref{thm:pair}.
+\end{proof}
+
+\begin{corollary}\label{cor:unequal}
+Let $n=|G|$ be odd and $r+s=n+1$. Then $\xi_G(r,s)=n-2$
+if $\gcd(n,2r-1)>1$, and $\xi_G(r,s)=n-1$ otherwise.
+\end{corollary}
+\begin{proof}
+Here $c=t=1$. The congruence in \eqref{eq:criterionpair} says
+$d\mid 2r-1$, which also gives $d\mid 2s-1$. The size condition
+follows since both multiples are positive.
+\end{proof}
+
+This consequence of Guo's endpoint classification bears on the
+unequal-size clause of Plagne's stronger conjecture
+\cite[Conjecture~9]{PlagneII}. For $n=6j+3$, $j\ge1$, take
+$r=3j-1$ and $s=3j+5$. Both sizes are asymptotic to $n/2$.
+The ordinary sum is full, so the proposed value is $r+s-2=n-1$.
+The corollary gives $n-2$ since $3\mid 2r-1$. Thus a cutoff
+$o(n)$ as specified there cannot suffice. Bajnok
+\cite[p.~9 of the preprint]{BajnokCyclic} gave counterexamples to
+the separate clause for equal exceptional sizes.
+
+At $r+s=n$ three or more sums can be missing. For instance, two
+copies of the subgroup of order four in $C_8$ have four restricted
+sums.
+
+\section{The boundary of the dense range}\label{sec:boundary}
+
+When $r+s=n$, the ordinary minimum is $n-\gcd(n,r)$. Indeed for
+a period of order $d$ the Kneser cost
+$d(\ceil{r/d}+\ceil{s/d}-1)$ equals $n-d$ if $d\mid r$ and $n$
+otherwise. For $d=\gcd(n,r)$ take a union of $r/d$ cosets and
+the complement of its negative. Their sum misses the subgroup
+of order $d$. We prove the two-set comparison at this boundary.
+
+\begin{theorem}\label{thm:boundary}
+Let $G$ be a finite abelian group of order $n$, $t=|G[2]|$ and
+$1\le r<n$. Put $D=\gcd(n,r)$. The minimum of $|R(X,Y)|$ over
+$|X|=r$, $|Y|=n-r$ is
+\[
+ \begin{cases}
+ n-D &\text{if }D\nmid t,\\
+ n-D-2 &\text{if } D\mid t\text{ and \eqref{eq:twoextra} holds},\\
+ n-D-1 &\text{otherwise},
+ \end{cases}
+\]
+where the condition for two extra omissions is
+\begin{equation}\label{eq:twoextra}
+ t\ge4D,\qquad
+ \min(r,n-r)\ge D(d+2)\quad\text{for some odd prime }d\mid n .
+\end{equation}
+In particular, for odd $n$ the minimum is $n-\max(D,2)$.
+\end{theorem}
+
+The full drop of two occurs in $G=C_2\times C_6$. With $T=G[2]$, take
+\[
+ X=T\cup\{(0,1)\},\qquad Y=X\cup\{(0,4),(1,1)\}.
+\]
+The missing sums are $(0,0),(0,2),(1,5)$.
+In prime order the lower bound $n-2$ at this boundary follows for
+unequal sizes from \cite[Theorem~1]{ANR}. For the corresponding inverse theorem see
+\cite[Theorem~1.1]{LLY}. In general the number of missing sums can grow.
+Wang \cite[Theorem~1.3]{Wang} gives pairs in $C_4^j$, $j\ge3$,
+of total size $4^j$ with $j+1$ missing sums, disproving a stronger
+bound in terms of the ordinary sumset of the given pair.
+
+We first bound the number of omissions common to several pairs.
+Keeping all the pairs together lets us recover the original gcd
+after passing to a subgroup. Translating their inputs separately
+changes the forbidden equality to a prescribed difference.
+We then show that a drop of two forces a common period of order
+$D$ killed by two. In the quotient there are three missing sums,
+one absent even before restriction. The other two force the
+orbit structure used in the construction.
+
+\begin{lemma}[Common omissions]\label{lem:common}
+Let $H$ be a finite abelian group of order $h$ and let
+$(A_i,B_i)$, $1\le i\le u$, be a nonempty family of pairs of subsets
+with $|A_i|+|B_i|=h$. Suppose that $M\subseteq H$ and $\lambda_i\in H$
+satisfy
+\[
+       x\in A_i,\quad y\in B_i,\quad x+y\in M
+                          \quad\Longrightarrow\quad x-y=\lambda_i.
+\]
+Then $|M|\le D+2$, where $D=\gcd(h,|A_1|,\ldots,|A_u|)$.
+For odd $h$ we have $|M|\le\max(D,2)$.
+\end{lemma}
+\begin{proof}
+We induct on $h$. We can assume $|M|\ge3$.
+A pair with one input empty can be discarded without changing $D$.
+If all pairs are discarded, $D=h$ suffices.
+
+\paragraph{Passing to cosets.}
+Suppose $N\subseteq M$, $|N|\ge3$, lies in $z+K$ for a subgroup
+$K\le H$. Pair the part of $A_i$ in each $K$-coset $I$ with the
+part of $B_i$ in $z-I$. Their sizes add to at most $|K|$ by
+Theorem~\ref{thm:pair}. Indeed, translate the parts into $K$.
+If the required difference is impossible, the ordinary sum already
+misses the translated $N$. Otherwise translate the second input
+again to make the forbidden difference zero. In either case the
+three omissions preclude positive excess. Summing over $I$ forces
+equality for every pair. To keep common omissions for induction,
+choose the translating representatives with sum $z$. The new
+forbidden differences may vary, and if no representation is
+possible we may choose any difference. The common omitted set
+is $N-z$.
+
+In particular, if $\langle M-M\rangle$ is proper, use the preceding
+step with $N=M$, $K=\langle M-M\rangle$. The gcd for the new family
+divides $D$ by summing the piece sizes for each $i$, so induction
+suffices. Henceforth $M-M$ generates $H$. Each pair represents some
+$z\in M$ in its ordinary sum. Otherwise every $z-B_i$ for $z\in M$
+would equal the complement of $A_i$, forcing $B_i$ to be invariant
+under all of $H$.
+
+\paragraph{Odd order.}
+Consider one pair and translate $B_i$ by $\lambda_i$ and $M$
+by the same amount to reduce to equal summands. Denote the sets
+by $A,B$ and the translated omissions again by $M$. Put
+$f=\mathbf{1}_A+\mathbf{1}_B-1$, so $\sum_H f=0$. For $z\in M$
+write $R_z(x)=z-x$. A nonfixed pair has combined value at most
+zero. The unique fixed point has value zero or one. Thus there is
+at most one nonfixed pair with negative sum, and its values must
+be $-1,0$.
+
+Take $a\in M$ with a representation $a=x+x$, so $f(x)=1$.
+Fix $c\in M\setminus\{a\}$ and vary $b\in M\setminus\{a,c\}$.
+As in Lemma~\ref{lem:three},
+\[
+                      R_c R_b R_a(x)=R_a R_b R_c(x).
+\]
+On the left $R_b(x)$ has value $-1$, so the final value is
+nonnegative. On the right $R_c(x)$ has value $-1$, whence
+$R_b R_c(x)$ has nonnegative value. This point is $x+b-c\ne x$,
+so the final value is nonpositive. Both values are therefore zero.
+For the reflection $R_c$, the point $R_b(x)$ must be the unique
+negative member of the exceptional pair. This allows at most one
+$b$, so $|M|=3$.
+
+We show that then $3$ divides every $|A_i|$. The exceptional pair
+for $R_c$ forces its fixed point to have value one, by summation.
+The same holds for $R_b$ by symmetry. Write $x_z=z/2$ for the
+three fixed points. Interchanging $a$ and $b$ in the argument for
+$R_c$ gives $b-x_a=a-x_b$, whence $3(b-a)=0$. This applies to
+every pair of the three sums. Translate both inputs by $-x_a$ and
+rename the sums $0,b,c$. They generate $H$, which has exponent
+three. The three fixed points $0,-b,-c$ have value one, so $H$
+has more than three points. Hence $b,c$ are a basis over $\mathbb F_3$.
+
+The points $b,c,b+c$ have value $-1$, being reflections of fixed
+points in other centres. The remaining three points
+$c-b,b-c,-b-c$ have value zero. They are the exceptional partners
+of $b,c,b+c$ under $R_c,R_b,R_0$, respectively.
+Two of these zero points paired under any reflection must belong
+to the same input, since otherwise there would be an unequal
+representation. Now $R_0$ pairs $b-c$ with $c-b$, and $R_b$ pairs
+$c-b$ with $-b-c$. Thus $|A_i|$ is three or six. This proves the
+odd-order bound.
+
+\paragraph{Even order.}
+Put $T=H[2]$, $\tau=|T|\ge2$ and $K=\{2x:x\in H\}$, so $[H:K]=\tau$.
+For each remaining pair put $P_i=\stab(A_i)$ and
+$E_i=M\cap(K-\lambda_i)$. Only sums in $E_i$ can be represented.
+Since $M-M$ generates $H$, there is an $\alpha\in M\setminus E_i$.
+Then $\alpha-B_i=H\setminus A_i$, so $P_i=\stab(B_i)$ and the
+unrepresented members of $M$ are exactly $M\cap(\alpha+P_i)$.
+In a representation of a member of $M$, we may replace $x,y$ by
+$x+v,y-v$ for any $v\in P_i$. The difference cannot change, so
+$P_i\subseteq T$. Moreover, two different represented members of
+$M$ cannot differ by $v\in P_i$, since changing just $x$ would then
+change the prescribed difference.
+
+We claim that if some $E=E_i$ has size at least three, then
+$|M|\le D$. First suppose $K$ has odd order. All $E_j$ then equal
+$E$. Otherwise $E$ is disjoint from $E_j$, hence contained in a
+translate of $P_j\le T$, whereas $T\cap K=\{0\}$. For every $j$
+the coset argument gives
+\[
+             |A_j\cap I|+|B_j\cap(z-I)|=|K|
+        \qquad (I\in H/K,\ z\in M).
+\]
+Indeed, use $E$ for $z\in E$ and ordinary nonrepresentation for
+$z\notin E$. Since $M-M$ generates $H$, all $K$-pieces of $A_j$
+have the same size $a_j$. Thus $D=\tau D'$ for
+$D'=\gcd(|K|,a_1,\ldots,a_u)$, omitting discarded pairs. Apply
+the odd-order bound to all the pieces with common omissions $E$
+translated into $K$. This gives $3\le|E|\le D'$, and
+$|M|\le D'+\tau\le D$.
+
+Now suppose $K$ has even order. Write $W=K+T$. This is a proper
+subgroup, since $K\cap T$ is nontrivial. The set $M$ lies in the
+union of $K-\lambda_i$ and $\alpha+P_i$. Hence $H/W$ is cyclic,
+and has order two since $K\le W$. These two sets lie in opposite
+$W$-cosets, so all members of $E$ are represented. For $z\in E$,
+the roots of $2x=z+\lambda_i$ lie in just one $W$-coset.
+In the other coset $I$ there is no representation. The coset
+argument applied to $E$ modulo $W$ gives complementary sizes, so
+\[
+ A_i\cap I=I\setminus\bigl(z-(B_i\cap(z-I))\bigr).
+\]
+The same identity with $\alpha$ in place of $z$ holds on either
+coset. Applying it on $I+\alpha-z$ shows that the two $W$-pieces
+of $A_i$ are translates by $z-\alpha$.
+If two members of $E$ have the same root coset, their difference
+stabilizes the opposite piece, hence both pieces. This contradicts
+the observation about $P_i$ above. Thus $|E|\le2$ in this case.
+
+It remains that $|E_i|\le2$ for all $i$. Then $|P_i|\ge |M|-2$.
+The orders $|P_i|$ are powers of two, so the smallest divides $D$
+and $\tau$. This gives the stated bound.
+\end{proof}
+
+\subsection{When two extra omissions are possible}
+
+We record the structure forced by equality. It will allow us to
+pass to a quotient in which just three sums need to be considered.
+
+\begin{lemma}\label{lem:blocks}
+Assume $|X|=r$, $|Y|=n-r$, $D=\gcd(n,r)$ and
+$|M|=D+2$ for $M=G\setminus R(X,Y)$. There is a subgroup
+$P\le G[2]$ of order $D$ stabilizing both $X$ and $Y$. After a
+common translation of the inputs,
+\[
+                     M=(u+P)\ \cup\ \{0,g\},
+\]
+where $u+P$ is absent from $X+Y$ and $g$ has odd order greater
+than one. In $G/P$ the image of $u$ has even order modulo the
+subgroup generated by the image of $g$.
+\end{lemma}
+
+\begin{proof}
+Put $H=\langle M-M\rangle$, $h=|H|$, and apply the coset step of
+Lemma~\ref{lem:common} to $M$. Subtract a common sum representative
+from $M$ when working in $H$. The gcd of $h$ and the first piece
+sizes divides $D$, so the bound in that lemma forces it to equal
+$D$. Some pairs have both inputs nonempty, since otherwise
+$h\mid D$ while $h\ge D+2$. Discard the empty pairs. We are in
+the spanning case of the proof, with $h$ even. In its notation
+$|E_i|\le2$ and $\min_i|P_i|=D$.
+
+In fact $h/D$ is even. Otherwise $D=|H[2]|$ and every $P_i=H[2]$.
+For each pair the $D$ unrepresented sums fill one period coset,
+and the other two are represented and distinct modulo the period.
+Thus the image of $M$ has size three in $H/H[2]$. The images of
+the pairs obey the common-omission hypothesis there with the
+projected differences, since a sum can be adjusted within its
+coset by changing one input. The new gcd is one, contrary to the
+odd-order bound.
+
+Choose a pair for which $|A_i|/D$ is odd. Its period $P=P_i$
+has order $D$. Returning to the original sum coordinates, write
+$M=(\alpha+P)\cup\{\beta,\gamma\}$, where $\beta,\gamma$ are the
+two represented sums of this pair. Set $g=\gamma-\beta$,
+$u=\alpha-\beta$. In $H/P$ the images of $g,u$ generate the group,
+and the image of $g$ is a double. Thus the subgroup $L$ generated
+by this image has even index, and the image of $u$ generates the
+quotient by $L$.
+
+Consider the chosen pair modulo $P$, using the original cosets in
+$G/P$. For the first input on a coset $I$ of $L$, pair the second
+input on $\bar\beta-I$, where bars denote images modulo $P$.
+The missing coset $\alpha+P$ and complementarity imply that
+the second input is obtained by removing
+$\bar\alpha-\overline{A}$ from its $H/P$-coset, with
+$\overline{A}$ the projected first input of this pair. Hence the
+two sizes add to
+\[
+                   |L|+a_I-a_{I+\bar u},
+\]
+where $a_I$ counts the first input on $I$. These $a_I$ cannot all
+be equal, since their sum is odd and the cycle has even length.
+Some pair therefore has positive excess. Both $\bar\beta$ and
+$\bar\gamma$ have representations in this pair of pieces. Lift
+each representation to the specified sum by adjusting a summand
+in $P$. Both lifts must have equal summands. Consequently
+$g\in 2\cdot(\langle g\rangle+P)=2\cdot\langle g\rangle$, where
+$2\cdot V=\{2v:v\in V\}$. This proves that $g$ has odd order.
+
+In every other nonempty pair at least one of $\beta,\gamma$ is
+represented, since unrepresented members differ by elements of
+$H[2]$. Both therefore lie in its class $E_j$, as their difference
+is a double in $H$. Since $|E_j|\le2$, the coset $\alpha+P$ is
+unrepresented in every pair and $P\le P_j$. Empty pairs consist
+of an empty and a full piece. Thus $P$ stabilizes both original
+sets. Translate both by the negative of a root of $\beta$ from the
+chosen pair to finish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+Take $M=G\setminus R(X,Y)$. Lemma~\ref{lem:common} gives
+$|M|\le D+2$. If $|M|>D$ and $|M|\ge3$, pass to
+$H=\langle M-M\rangle$ as in Lemma~\ref{lem:blocks}. The gcd for
+the pieces divides $D$. The odd-order bound rules out odd $|H|$.
+In the spanning case of the even-order argument the smallest
+period order divides both $D$ and $t$ and is at least $D-1$.
+For $D\ge3$ it must equal $D$. For $D=1,2$ we already have
+$D\mid t$ since in the second case $n$ is even. Thus $D\mid t$ is
+necessary for any improvement over $D$ omissions. The ordinary
+construction at the start of the section always gives $D$.
+
+\paragraph{One extra omission.}
+Suppose $D\mid t$. Choose $P\le G[2]$ of order $D$ and put
+$F=G/P$, $m=n/D$, $a=r/D$. Then $\gcd(a,m)=1$. In $F$ choose
+$w\ne0$ of order $d$ and let $b$ be the remainder of $a$ modulo
+$d$, so $b>0$. Form an $a$-set $A$ of whole cosets of
+$\langle w\rangle$ together with $0,-w,\ldots,-(b-1)w$ in that
+subgroup. Take $B=F\setminus(w-A)$. Then $w$ is absent from $A+B$,
+and $x\in A,\ -x\in B$ forces $x=0$, since $x+w\notin A$.
+In the full preimages the only representations of zero have both
+summands in $P$, hence equal. This gives at least $D+1$ omissions.
+
+\paragraph{Necessity for two extra omissions.}
+Use Lemma~\ref{lem:blocks}, and now let $A,B$ be the images of
+$X,Y$ in $F=G/P$. Thus $B=F\setminus(\bar u-A)$. Put
+$d=\operatorname{ord}(g)$ and $L=\langle\bar g\rangle$, of order
+$d$ since $d$ is odd. For $I\in F/L$ write $a_I=|A\cap I|$.
+The excess for $A\cap I,B\cap(-I)$ is
+\[
+                       c_I=a_I-a_{I+\bar u}.
+\]
+The translation by $\bar u$ on $F/L$ has even order $k$. Call
+$I$ a root coset if it meets the image of $G[2]$ in $F$.
+These cosets form a subgroup of order $t/D$ and exponent at most two.
+
+If $c_I>0$, the two-sum argument of Theorem~\ref{thm:pair}
+gives $c_I=1$ and $a_I=(d+1)/2$. Indeed representations of
+$0,\bar g$ lift to the specified sums and must be diagonal, so
+$I$ is a root coset. If $c_I=0$ and $0<a_I<d$, the coset must
+also be a root coset. Otherwise neither sum is possible even
+ordinarily, since the roots of $g$ are translates of $G[2]$ by a
+point of $\langle g\rangle$. The two complementary-size conditions
+would make $A\cap I$ invariant under $\bar g$.
+
+On an orbit where the $a_I$ vary, each downward step goes from
+$(d+1)/2$ to $(d-1)/2$. These are consequently the only two
+values on the orbit. At least half the steps are downward or
+constant, so at least $k/2$ cosets are root cosets. A cyclic
+orbit contains at most two such cosets, since their differences
+belong to the subgroup killed by two in a cyclic group. Thus $k=2$
+or $4$.
+For $k=2$ the total on a varying orbit is $d$. For $k=4$ both
+root cosets must give downward steps, so the total is $2d$.
+
+Since $k\mid m$ and $k$ is even, $a$ is odd by coprimality. Thus
+there is a varying orbit. There is also a constant
+orbit of partial cosets since $d\nmid a$. On this orbit every coset
+is a root coset, so $k=2$ and the translation belongs to the root
+subgroup. Thus both cosets of the varying orbit are root cosets as
+well. We obtain $t/D\ge4$ and $\min(a,m-a)\ge d+2$, counting a
+varying orbit and a constant partial orbit on both sides.
+Passing to any prime divisor of $d$ gives \eqref{eq:twoextra}.
+
+\paragraph{Construction.}
+Conversely, choose $P,F,m,a$ as in the one-omission construction.
+Take $g\in G$ of odd prime order $d$ as in the statement and again
+put $L=\langle\bar g\rangle$. Choose $w,v$ in the image of $G[2]$
+in $F$ which are independent modulo $L$. We construct $A$ and set
+$B=F\setminus(w-A)$. On the orbit $L,w+L$ under translation by $w$,
+put in $A$ the sets
+\[
+ J=\{-j\bar g:0\le j\le(d-1)/2\},
+             \qquad w+(J\setminus\{0\}),
+\]
+respectively. The two parts of $B$ here are identical to those of
+$A$. Only equal summands can give $0,\bar g$ on these cosets.
+
+Write $a=d+2b+2df$, with $1\le b<d$ and $f\ge0$. This is possible
+since $a$ is odd, $a\ge d+2$ and $d\nmid a$. In each of $v+L$
+and $v+w+L$, use the corresponding translate of
+\[
+               \{\bar g/2+j\bar g:0\le j<b\},
+\]
+where the half is taken in $L$. On these cosets zero is absent
+and only the first point of each interval can give $\bar g$.
+Indeed its predecessor by $\bar g$ is the only one outside the
+interval among the predecessors of these points. Every such
+diagonal representation lifts only to equal summands, since the
+coset representatives lift to $G[2]$ and $P$ has exponent at most two.
+
+Fill $f$ other orbits completely with $A$ and leave the rest empty.
+There is room because $m-a\ge d+2$ and $b<d$ imply $m\ge4d+2df$,
+using $2d\mid m$. On these orbits $x\in A$ implies both $w+x$
+and $w+x-\bar g$ are in $A$, excluding the two sums. The preimages
+of $A,B$ therefore omit the coset over $w$ and the sums $0,g$.
+This proves the formula.
+\end{proof}
+
+The boundary formula also settles the endpoint
+of Corollary~\ref{cor:dense}. If $n=2m$, then
+\[
+             \widehat{\mu}_G(m)=
+             \begin{cases}
+                 m-1 & \text{if } m\mid t,\\
+                 m   & \text{otherwise}.
+             \end{cases}
+\]
+Indeed $D=m$ and $t\le2m$ exclude a drop of two. A subgroup of
+order $m$ attains the bound, chosen inside $G[2]$ when $m\mid t$,
+since restriction removes just zero in a group killed by two.
+
 \section*{Scope of the finite checks}
 
 The accompanying standard-library program \texttt{verify.py} performs
@@ -905,12 +1643,17 @@ finite sanity checks and searches for counterexamples. It enumerates
 all nonempty subsets of representatives of the abelian group types
 through order $14$, reconstructs sums in prime fibres for groups of
 orders $2$ through $12$, and tests the level estimates and the
-index-two argument on bounded families. It also checks the examples
-in the introduction and an additional comparison between level three
-and the highest input level that the proof does not require.
+index-two argument on bounded families. It checks the column
+minimum for small caps, including composite caps, and computes
+the two-set minima above the density threshold through order $10$.
+At the threshold it checks the exact minima and the common-omission
+bounds on the same groups. It constructs extremal pairs at equality
+through order $64$ and checks their sums directly.
+It also checks examples from the introduction and tests some
+inequalities beyond those used here.
 No step of the proof depends on a computational result.
 
-\section*{Acknowledgments and Author Contributions}
+\section*{Author contributions and use of AI}
 
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
@@ -921,14 +1664,14 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 N.~Alon, M.~B.~Nathanson and I.~Z.~Ruzsa,
 \href{https://doi.org/10.1080/00029890.1995.11990565}{Adding distinct
 congruence classes modulo a prime},
-\emph{Amer. Math. Monthly} \textbf{102} (1995), 250--255.
+\emph{Amer. Math. Monthly} \textbf{102} (1995), no.~3, 250--255.
 
 \bibitem{BajnokCyclic}
 B.~Bajnok,
 \href{https://doi.org/10.1007/s10474-015-0546-1}{On the minimum size
 of restricted sumsets in cyclic groups},
-\emph{Acta Math. Hungar.} \textbf{148} (2016), 228--256.
-\href{https://arxiv.org/abs/1305.2141v2}{2013 version}, Conjectures~9 and~11.
+\emph{Acta Math. Hungar.} \textbf{148} (2016), no.~1, 228--256.
+\href{https://arxiv.org/abs/1305.2141v2}{Preprint}, Conjectures~9 and~11.
 
 \bibitem{BajnokOpen}
 B.~Bajnok,
@@ -944,14 +1687,14 @@ B.~Bajnok,
 newer parts of additive combinatorics},
 in \emph{Combinatorics, Graph Theory and Computing},
 Springer Proc. Math. Stat. \textbf{462}, Springer, Cham, 2024,
-pp.~17--33. \href{https://arxiv.org/abs/2211.01893v1}{2022 version},
+pp.~17--33. \href{https://arxiv.org/abs/2211.01893v1}{Preprint},
 Theorem~8 and Problem~9.
 
 \bibitem{DiasHamidoune}
 J.~A.~Dias da Silva and Y.~O.~Hamidoune,
 \href{https://doi.org/10.1112/blms/26.2.140}{Cyclic spaces for
 Grassmann derivatives and additive theory},
-\emph{Bull. London Math. Soc.} \textbf{26} (1994), 140--146.
+\emph{Bull. London Math. Soc.} \textbf{26} (1994), no.~2, 140--146.
 
 \bibitem{DummitFoote}
 D.~S.~Dummit and R.~M.~Foote,
@@ -961,40 +1704,62 @@ D.~S.~Dummit and R.~M.~Foote,
 S.~Eliahou, M.~Kervaire and A.~Plagne,
 \href{https://doi.org/10.1016/S0022-314X(03)00060-X}{Optimally small
 sumsets in finite abelian groups},
-\emph{J. Number Theory} \textbf{101} (2003), 338--348.
+\emph{J. Number Theory} \textbf{101} (2003), no.~2, 338--348.
+
+\bibitem{Guo}
+S.-G.~Guo,
+\href{https://doi.org/10.1016/j.disc.2009.06.028}{Restricted sumsets
+in a finite abelian group},
+\emph{Discrete Math.} \textbf{309} (2009), nos.~23--24, 6530--6534.
+
+\bibitem{HLP}
+Y.~Ould Hamidoune, S.~C.~L\'opez and A.~Plagne,
+\href{https://doi.org/10.1016/j.ejc.2013.05.020}{Large restricted
+sumsets in general Abelian groups},
+\emph{European J. Combin.} \textbf{34} (2013), no.~8, 1348--1364.
+\href{https://arxiv.org/abs/1305.2431}{Preprint}, Theorems~C and~D.
 
 \bibitem{Karolyi}
 Gy.~K\'arolyi,
 \href{https://doi.org/10.1007/BF02787556}{The Erd\H{o}s--Heilbronn
 problem in Abelian groups},
-\emph{Israel J. Math.} \textbf{139} (2004), 349--359.
+\emph{Israel J. Math.} \textbf{139} (2004), no.~1, 349--359.
 
 \bibitem{Kneser53}
 M.~Kneser,
 \href{https://doi.org/10.1007/BF01174162}{Absch\"atzung der
 asymptotischen Dichte von Summenmengen},
-\emph{Math. Z.} \textbf{58} (1953), 459--484.
+\emph{Math. Z.} \textbf{58} (1953), no.~1, 459--484.
 
 \bibitem{Kneser56}
 M.~Kneser,
 \href{https://doi.org/10.1007/BF01186598}{Summenmengen in
 lokalkompakten abelschen Gruppen},
-\emph{Math. Z.} \textbf{66} (1956), 88--110.
+\emph{Math. Z.} \textbf{66} (1956), no.~1, 88--110.
 
 \bibitem{Lev}
 V.~F.~Lev,
 \href{https://doi.org/10.1112/S0024610700008863}{Restricted set
 addition in groups I: The classical setting},
-\emph{J. London Math. Soc.} (2) \textbf{62} (2000), 27--40.
+\emph{J. London Math. Soc.} (2) \textbf{62} (2000), no.~1, 27--40.
+
+\bibitem{LLY}
+H.~Li, Y.~Li and P.~Yuan,
+\href{https://arxiv.org/abs/2609.14544}{Critical restricted sumsets
+at the boundary $|A|+|B|=p$}, arXiv:2609.14544, September~13, 2026.
 
 \bibitem{PlagneI}
-A.~Plagne, Optimally small sumsets in groups, I. The supersmall
-sumsets property, the $\mu_G^{(k)}$ and the $\nu_G^{(k)}$ functions,
+A.~Plagne,
+\href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol01/no1/Plagne06.pdf}{Optimally
+small sumsets in groups, I. The supersmall sumsets property, the
+$\mu_G^{(k)}$ and the $\nu_G^{(k)}$ functions},
 \emph{Unif. Distrib. Theory} \textbf{1} (2006), no.~1, 27--44.
 
 \bibitem{PlagneII}
-A.~Plagne, Optimally small sumsets in groups, II. The hypersmall
-sumsets property and restricted addition,
+A.~Plagne,
+\href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol01/no1/PlagneII06.pdf}{Optimally
+small sumsets in groups, II. The hypersmall sumsets property and
+restricted addition},
 \emph{Unif. Distrib. Theory} \textbf{1} (2006), no.~1, 111--124.
 
 \bibitem{Romman}
@@ -1004,9 +1769,9 @@ Conjecture 9 on the minimum size of restricted double sumsets in
 cyclic groups}, November~28, 2026, Zenodo 25175368.
 
 \bibitem{Wang}
-Yu-jie Wang,
-\href{https://arxiv.org/abs/2612.06900v1}{On three conjectures of
-Lev on restricted sumsets}, arXiv:2612.06900v1, December~4, 2026.
+Y.~Wang,
+\href{https://arxiv.org/abs/2612.06900}{On three conjectures of
+Lev on restricted sumsets}, arXiv:2612.06900, December~4, 2026.
 
 \bibitem{WispiCyclic}
 \texttt{wispiANt},

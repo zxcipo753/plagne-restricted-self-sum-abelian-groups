@@ -15,7 +15,7 @@ import sys
 from collections import Counter
 from functools import lru_cache
 from itertools import combinations, product
-from math import comb, prod
+from math import comb, gcd, prod
 
 
 @lru_cache(None)
@@ -1331,6 +1331,336 @@ def representation_checks():
     return count
 
 
+@lru_cache(None)
+def column_minimum(q, p, m):
+    """Allowed orders of horizontal periods and periods containing a column."""
+    assert 1 <= m <= p * q
+    return min(
+        d * (2 * ((m - 1) // d) + 1)
+        for e in divisors(q)
+        for d in (e, p * e)
+    )
+
+
+def column_checks():
+    """Enumerate the refined minima without fixing where a maximum occurs."""
+    totals = Counter()
+    families = [(mods, p) for mods in [()] + all_groups(6) for p in range(1, 7)]
+    families += [(mods, p) for mods in [(8,), (2, 4), (2, 2, 2)] for p in (1, 2, 3)]
+    families += [((3,), p) for p in (8, 9, 10, 12)]
+    for mods, p in families:
+        G = Group(mods)
+        q, n = G.n, G.n * p
+        price = [0] + [column_minimum(q, p, i) for i in range(1, n + 1)]
+        ordinary_best, restricted_best = [n + 1] * (n + 1), [n + 1] * (n + 1)
+        for w in product(range(p + 1), repeat=q):
+            m = sum(w)
+            if m == 0:
+                continue
+            b, o = profile(G.add, w, p)
+            cost = sum(b)
+            ordinary_best[m] = min(ordinary_best[m], sum(o))
+            restricted_best[m] = min(restricted_best[m], cost)
+            assert cost >= price[m] - 2, (mods, p, w, b)
+            if p % 2 == 0 and q % 2 and 2 * m == n + 2 and min(b) == p - 1:
+                assert b.count(p - 1) <= 2
+                totals["reflection"] += 1
+            totals["profiles"] += 1
+        assert ordinary_best[1:] == price[1:]
+        for i in range(1, n + 1):
+            totals["stronger"] += price[i] > mu(n, i)
+            for j in range(n + 1 - i, n + 1):
+                assert restricted_best[i] + restricted_best[j] >= n + price[i + j - n] - 2
+                totals["dense_pairs"] += 1
+        totals["families"] += 1
+
+    # Nested sets are exactly the two highest layers of a single column class.
+    for mods in [()] + all_groups(9):
+        G = Group(mods)
+        for w in product(range(3), repeat=G.n):
+            c = sum(w) - G.n
+            if c <= 0:
+                continue
+            X = {i for i in G.all if w[i] == 2}
+            Y = {i for i in G.all if w[i]}
+            V = summation(X, Y, G.add, True)
+            assert len(G.S(X)) + len(V) >= G.n + mu(G.n, c) - 2
+            totals["nested"] += 1
+
+    # Independently form mixed columns by addition of points in the product.
+    for mods, p in [((3,), 4), ((4,), 3), ((2, 2), 3), ((2,), 6), ((3,), 2)]:
+        G, base = Group(mods + (p,)), Group(mods)
+        h = G.n // p
+        vectors = []
+        for w in product(range(p + 1), repeat=h):
+            if not sum(w):
+                continue
+            X = {p * i + t for i, a in enumerate(w) for t in range(a)}
+            restricted = sum(buckets(base, p, w)[0])
+            vectors.append((X, restricted))
+        for X, value in vectors:
+            for Y, _ in vectors:
+                if len(X) < len(Y):
+                    continue
+                V = G.sums(X, Y)
+                D = G.period(V)
+                vertical = all(t in D for t in range(p))
+                assert vertical or all(t % p == 0 for t in D)
+                assert len(V) + value >= column_minimum(2 * h, p, len(X) + len(Y)) - 2
+                if len(V) < min(column_minimum(h, p, len(X)), len(X) + len(Y) - 1):
+                    totals["whole" if vertical else "horizontal"] += 1
+                totals["mixed_pairs"] += 1
+    assert min(totals[k] for k in ("stronger", "reflection", "horizontal", "whole")) > 0
+    return dict(totals)
+
+
+def dense_minimum(n, t, r, s):
+    """Minimum for two sets with sizes r+s>n, t the number killed by two."""
+    c = r + s - n
+    assert 0 < c <= min(r, s)
+    if c > t:
+        return n
+    for d in divisors(n):
+        if d == 1 or d % 2 == 0:
+            continue
+        width = c * ((d + 1) // 2)
+        if min(r, s) >= width and (c < t or (r - width) % d == 0):
+            return n - 2
+    return n - 1
+
+
+def boundary_minimum(n, t, r):
+    D = gcd(n, r)
+    if t % D:
+        return n - D
+    extra = t >= 4 * D and any(
+        d > 1 and d % 2 and min(r, n-r) >= D * (d+2) for d in divisors(n))
+    return n - D - 1 - int(extra)
+
+
+def boundary_witnesses():
+    """Construct the three kinds of extremizers directly in the original group."""
+    counts = Counter()
+    for mods in all_groups(64):
+        G = Group(mods)
+        n = G.n
+        T = {i for i in G.all if G.add[i][i] == 0}
+        def cycle(x):
+            result = [0]
+            while G.add[result[-1]][x]:
+                result.append(G.add[result[-1]][x])
+            return result
+        def blocks(H):
+            unused = G.all - H
+            while unused:
+                I = G.sums({min(unused)}, H)
+                unused -= I
+                yield I
+        for r in range(1, n):
+            D = gcd(n, r)
+            goal = boundary_minimum(n, len(T), r)
+            a = r // D
+            if len(T) % D:
+                rem = D
+                factors = []
+                for e in mods:
+                    h = gcd(rem, e)
+                    factors.append(range(0, e, e // h))
+                    rem //= h
+                P = {G.index[v] for v in product(*factors)}
+                X, w = set(), 0
+                for I in blocks(P):
+                    X |= I
+                    if len(X) == r:
+                        break
+            else:
+                P = {0}
+                while len(P) < D:
+                    P |= G.sums(P, {min(T-P)})
+                if n-goal == D+1:
+                    w = min(G.all-P)
+                    sequence = cycle(G.sub[w][0])
+                    d = next((i for i, k in enumerate(sequence[1:], 1) if k in P),
+                             len(sequence))
+                    X = G.sums(P, set(sequence[:a % d]))
+                    H = G.sums(P, set(sequence))
+                    for I in blocks(H):
+                        if len(X) == r:
+                            break
+                        X |= I
+                else:
+                    d = min(k for k in divisors(n) if k > 1 and k % 2)
+                    L = next(cycle(i) for i in range(1, n) if len(cycle(i)) == d)
+                    w = min(T-P)
+                    H = G.sums(P, set(L))
+                    W = H | G.sums(H, {w})
+                    v = min(T-W)
+                    J = {L[-j] for j in range((d+1)//2)}
+                    X = G.sums(P, J | G.sums({w}, J-{0}))
+                    b = ((a-d)//2) % d
+                    assert 1 <= b < d
+                    Z = {L[((d+1)//2+j) % d] for j in range(b)}
+                    X |= G.sums(G.sums(P, {v, G.add[v][w]}), Z)
+                    for I in blocks(W):
+                        if len(X) == r:
+                            break
+                        if v not in I:
+                            X |= I
+                    counts["nontrivial_lifts"] += D > 1
+            Y = G.all - {G.sub[i][w] for i in X}
+            assert (len(P), len(X), len(Y)) == (D, r, n-r)
+            R = summation(X, Y, G.add, True)
+            assert len(R) == goal, (mods, r, goal, X, Y, R)
+            kind = n-D-goal
+            counts[("ordinary", "one_extra", "two_extra")[kind]] += 1
+            if kind == 2:
+                assert G.all - G.sums(X, Y) == G.sums(P, {w})
+                assert G.all - R == G.sums(P, {w}) | {0, L[1]}
+    assert counts["nontrivial_lifts"] > 0
+    return dict(counts)
+
+
+def dense_checks():
+    """Direct bit-set enumeration. Test the positions of the root cosets as well."""
+    counts = Counter()
+    for mods in [()] + all_groups(10):
+        G = Group(mods)
+        n = G.n
+        doubles = [G.add[i][i] for i in range(n)]
+        T = {i for i in G.all if doubles[i] == 0}
+        t = len(T)
+        masks = range(1 << n)
+        size = list(map(bitcount, masks))
+        best = [[n] * (n + 1) for _ in range(n + 1)]
+        single = [n] * (n + 1)
+        common = {}
+        rs = [0] * len(masks)
+        for X in masks:
+            rs[X] = sum(1 << k for k in G.S(list(members(X))))
+            single[size[X]] = min(single[size[X]], size[rs[X]])
+        for X in range(1, 1 << n):
+            r = size[X]
+            rows = [sum(1 << G.add[i][j] for i in members(X) if i != j) for j in range(n)]
+            sums_xy = [0] * len(masks)
+            for Y in range(1, X + 1):
+                sums_xy[Y] = sums_xy[Y & (Y - 1)] | rows[(Y & -Y).bit_length() - 1]
+                s = size[Y]
+                c = r + s - n
+                if c < 0:
+                    continue
+                z = size[sums_xy[Y]]
+                best[r][s] = best[s][r] = min(best[r][s], z)
+                if c == 0:
+                    D = gcd(n, r)
+                    assert ordinary(n, r, s) == n - D
+                    assert n - z <= (max(D, 2) if n % 2 else D + 2)
+                    counts["boundary"] += 1
+                    if n - z >= 3:
+                        M = ((1 << n) - 1) ^ sums_xy[Y]
+                        common[M] = gcd(common.get(M, n), D)
+                    continue
+                counts["pairs"] += 1
+                assert size[rs[X & Y]] + z >= n + mu(n, c) - 2
+                if z == n:
+                    continue
+                lost = list(members(((1 << n) - 1) ^ sums_xy[Y]))
+                roots = [{i for i in members(X & Y) if doubles[i] == k} for k in lost]
+                assert all(len(U) >= c for U in roots)
+                k = lost[0]
+                coset = {G.add[k][i] for i in T}
+                assert G.S(roots[0]) <= coset
+                assert len(G.S(roots[0])) >= mu(n, c) - 1
+                if len(roots) == 2:
+                    counts["two_missing"] += 1
+                    assert G.sums(roots[0], roots[1]).isdisjoint(coset)
+        # Translating the second input allows every forbidden difference.
+        # For a prescribed M take the gcd across every pair missing at least M.
+        # This gcd divides the one for any subfamily of such pairs.
+        families = {}
+        for lost, D in common.items():
+            for k in range(n):
+                translated = sum(1 << G.add[k][i] for i in members(lost))
+                M = translated
+                while M:
+                    if size[M] >= 3:
+                        families[M] = gcd(families.get(M, n), D)
+                    M = (M - 1) & translated
+        for M, D in families.items():
+            assert size[M] <= (max(D, 2) if n % 2 else D + 2)
+            counts["common_sets"] += 1
+        for r in range(1, n + 1):
+            if r < n:
+                assert best[r][n-r] == boundary_minimum(n, t, r)
+                counts["boundary_sizes"] += 1
+                if n % 2:
+                    assert best[r][n-r] == n - max(gcd(n, r), 2)
+                    counts["odd_boundary_sizes"] += 1
+            if 2 * r == n:
+                assert single[r] == r - int(t % r == 0)
+            if 2 * r > n:
+                drop = 0 if 2 * r > n + t else (1 if n & (n - 1) == 0 else 2)
+                assert single[r] == n - drop
+            for s in range(n + 1 - r, n + 1):
+                assert best[r][s] == dense_minimum(n, t, r, s), (mods, r, s)
+                counts["sizes"] += 1
+    G = Group((8,))
+    assert G.S({0, 2, 4, 6}) == {0, 2, 4, 6}
+    G = Group((2, 6))
+    T = {i for i in G.all if G.add[i][i] == 0}
+    X = T | {G.index[(0, 1)]}
+    Y = X | {G.index[(0, 4)], G.index[(1, 1)]}
+    assert (len(X), len(Y)) == (5, 7)
+    lost = G.all - summation(X, Y, G.add, True)
+    assert {G.elements[i] for i in lost} == {(0, 0), (0, 2), (1, 5)}
+    assert len(lost) == gcd(G.n, len(X)) + 2
+
+    # With 0 and z forbidden, the largest permitted second set is obtained
+    # by removing every unequal partner of the first set. Compare each size
+    # with the coset criterion, including groups having several involutions.
+    for mods in [(12,), (2, 6), (3, 3), (15,), (2, 2, 3), (4, 4)]:
+        G = Group(mods)
+        n = G.n
+        t = sum(G.add[i][i] == 0 for i in G.all)
+        for z in range(1, n):
+            d, k = 1, z
+            while k:
+                d += 1
+                k = G.add[k][z]
+            bad = [sum(1 << j for j in (G.sub[i][0], G.sub[i][z]) if i != j)
+                   for i in range(n)]
+            blocked = [0] * (1 << n)
+            best = [0] * (n + 1)
+            for X in range(1, 1 << n):
+                blocked[X] = blocked[X & (X - 1)] | bad[(X & -X).bit_length() - 1]
+                r = bitcount(X)
+                best[r] = max(best[r], n - bitcount(blocked[X]))
+            for r in range(1, n + 1):
+                for s in range(n + 1 - r, n + 1):
+                    c = r + s - n
+                    low = c * ((d + 1) // 2)
+                    allowed = d % 2 and c <= t and min(r, s) >= low and (
+                        c < t or (r - low) % d == 0)
+                    assert (s <= best[r]) == bool(allowed), (mods, z, r, s)
+                    counts["specified"] += 1
+    for j in range(1, 33):
+        n, r, s = 6*j+3, 3*j-1, 3*j+5
+        assert r != s and r+s == n+1 and ordinary(n, r, s) == n
+        assert dense_minimum(n, 1, r, s) == n-2
+        # A common two-element part on the subgroup of order three.
+        # Divide the remaining cosets, paired by negation, between the sets.
+        h = n // 3
+        X, Y = {0, 2*h}, {0, 2*h}
+        for i in range(1, h):
+            if i < j:
+                X.update((i, i+h, i+2*h))
+            else:
+                Y.update((-i + q*h) % n for q in range(3))
+        assert (len(X), len(Y)) == (r, s)
+        assert set(range(n)) - {(x+y) % n for x in X for y in Y if x != y} == {0, h}
+        counts["unequal_examples"] += 1
+    return dict(counts)
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O or -OO. The checks require assertions.")
@@ -1340,6 +1670,9 @@ def main():
     result = {"small_groups": small_groups(), "examples": example_checks()}
     assert falsifiers() == result["examples"]["lifts"]
     result["representation_pairs"] = representation_checks()
+    result["columns"] = column_checks()
+    result["dense"] = dense_checks()
+    result["boundary_examples"] = boundary_witnesses()
     result["odd_levels"] = odd_checks()
     result["index_two"] = even_checks()
     result["bitmask_pairs"] = mask_checks()
@@ -1354,6 +1687,18 @@ def main():
         intervals=sharp_and_symbolic(),
     )
     # Fix the enumeration ranges as well as checking the inequalities.
+    assert result["columns"]["profiles"] == 446386
+    assert result["columns"]["mixed_pairs"] == 83354
+    assert result["dense"]["pairs"] == 367195
+    assert result["dense"]["sizes"] == 347
+    assert result["dense"]["boundary"] == 162925
+    assert result["dense"]["boundary_sizes"] == 70
+    assert result["dense"]["unequal_examples"] == 32
+    assert result["boundary_examples"] == dict(
+        one_extra=3031, ordinary=803, two_extra=222, nontrivial_lifts=26)
+    assert result["dense"]["common_sets"] == 573
+    assert result["dense"]["odd_boundary_sizes"] == 28
+    assert result["dense"]["specified"] == 6654
     assert result["odd_levels"]["profiles"] == 167347
     assert result["odd_levels"]["descent"] == 28
     assert result["index_two"]["dense_size_pairs"] == 765
