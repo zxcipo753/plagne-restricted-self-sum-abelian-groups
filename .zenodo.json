@@ -2,7 +2,7 @@
   "title": "Plagne's Restricted Self-Sum Conjecture for All Abelian Groups",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "publication_date": "2026-12-30",
   "access_right": "open",
   "license": "cc-by-4.0",
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For a finite nonempty subset A of an abelian group G, let μ_G(m) be the least size of C+C among m-element subsets of G. We prove that sums of two distinct elements of A take at least μ_G(|A|) − 2 values. The bound is sharp. Our proof of this self-sum form of Plagne's conjecture uses Kneser's addition theorem and the structure theorem for finitely generated abelian groups.\n\nWe determine the ordinary minimum for columns of nonnegative integer heights on a finite abelian group and prove a sharp comparison for the restricted profile for every common cap at least three. The argument uses the period of a mixed sum and the action of three reflections.\n\nWe also determine the exact minimum number of sums x+y with x and y unequal in two nonempty sets of prescribed sizes r and s in a finite abelian group of order n whenever r+s ≥ n. If r+s=n, the ordinary minimum is n−D, where D is the greatest common divisor of r and s. Restriction lowers it precisely when D divides the number of elements killed by two. We give the criterion for a drop of two and construct extremal pairs in all cases.",
+  "description": "First released on 2026-12-30 (v1 DOI 10.5281/zenodo.25789763). Relative to v1.0.1 (DOI 10.5281/zenodo.25791299), the v1.1.0 package prepared on 2027-01-02 includes the general weighted comparison (Theorem 1.3), the exact two-set minima for r + s > n and r + s = n (Theorems 8.1 and 9.1), and the companion archive plagne-restricted-self-sum-v102-lean4.tar.gz. The mathematical results already appear in the GitHub source dated 2026-12-30.\n\nFor a finite nonempty subset A of an abelian group G, let μ_G(m) be the least size of C + C among m-element subsets C of G. We prove that sums of two distinct elements of A take at least μ_G(|A|) − 2 values. The constant is sharp, even though deleting the diagonal can remove more than two sums from A + A.\n\nOn a finite abelian group of order q, we determine the ordinary minimum M_p(q,m) for columns of nonnegative integer heights with total mass m and any positive integer cap p. The restricted profile satisfies B(w) ≥ M_p(q,m) − 2 for cap one and every cap at least three. The proof uses three reflections for odd q and the period of a mixed sum for even q.\n\nFor two independently chosen sets of prescribed positive sizes r and s in a finite abelian group of order n, we determine the exact restricted minimum whenever r + s ≥ n. At equality, restriction lowers the ordinary minimum n − D precisely when D = gcd(r,s) divides the number of elements killed by two. We give a criterion for a drop of two and construct extremal pairs.\n\nThe Lean 4 formalization covers the twenty numbered theorems, propositions, lemmas and corollaries. Lemma 6.1 exposes the smaller-order induction hypothesis CapIH, discharged in Plagne/Split.lean. Proposition 6.3 takes Wang's odd-order inequality as the premise WangOdd. Theorems 1.1, 1.3, 8.1 and 9.1 are unconditional. Remarks 3.2, 4.2, 7.1 and 8.2 and the finite checks in verify.py lie outside the formalization.",
   "keywords": [
     "additive combinatorics",
     "restricted sumsets",
@@ -25,5 +25,27 @@
     "Kneser's theorem",
     "restricted addition",
     "critical pairs"
-  ]
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "notes": "Qian Peng is the sole corresponding author (qianpeng@student.unimelb.edu.au). The manuscript and verification script are licensed under CC BY 4.0. The separate Lean 4 archive carries its own MIT license.",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25791299",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/plagne-restricted-self-sum-abelian-groups",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "language": "eng"
 }

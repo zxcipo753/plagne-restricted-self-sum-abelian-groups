@@ -1,6 +1,6 @@
 cff-version: "1.2.0"
 type: software
-message: "Please cite the accompanying preprint using the preferred citation below."
+message: "The preferred citation identifies the mathematical preprint. This software record describes verify.py. The Lean 4 formalization is distributed separately."
 title: "Plagne's Restricted Self-Sum Conjecture for All Abelian Groups"
 authors:
   - family-names: Peng
@@ -10,7 +10,8 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.2"
+version: "1.1.0"
+doi: "10.5281/zenodo.25789762"
 date-released: "2026-12-30"
 license: CC-BY-4.0
 repository-code: "https://github.com/zxcipo753/plagne-restricted-self-sum-abelian-groups"
@@ -26,7 +27,8 @@ preferred-citation:
       given-names: Peiwei
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
-  version: "2.0.0"
+  doi: "10.5281/zenodo.25789762"
+  version: "1.1.0"
   license: CC-BY-4.0
   notes: "Preprint. First released on December 30, 2026."
   url: "https://github.com/zxcipo753/plagne-restricted-self-sum-abelian-groups"
